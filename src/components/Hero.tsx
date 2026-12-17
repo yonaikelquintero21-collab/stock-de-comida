@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowDown, MapPin, Clock, Truck, Plus, ArrowUpRight, Gift } from 'lucide-react';
+import { ArrowDown, MapPin, Clock, Truck, Plus, Gift } from 'lucide-react';
 import { BRAND_INFO } from '../data/menu';
 import { useDeviceTier } from '../lib/useDeviceTier';
 
@@ -24,7 +24,7 @@ export const Hero: React.FC<HeroProps> = ({ onQuickAddClassic }) => {
   return (
     <section
       id="inicio"
-      className="relative min-h-[90svh] flex flex-col justify-end pt-36 sm:pt-32 lg:pt-28 pb-8 sm:pb-12 overflow-hidden bg-[#0D0D0D]"
+      className="relative min-h-[90svh] flex flex-col justify-end pt-24 sm:pt-28 pb-8 sm:pb-12 overflow-hidden bg-[#0D0D0D]"
     >
       {/* Full-bleed crisp studio burger background */}
       <motion.div
@@ -111,16 +111,6 @@ export const Hero: React.FC<HeroProps> = ({ onQuickAddClassic }) => {
               >
                 <span>Ver Menú y Armar Pedido</span>
                 <ArrowDown className="w-4 h-4" />
-              </a>
-
-              <a
-                href={BRAND_INFO.quoteUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 sm:px-5 py-3 rounded-lg border border-[#FF6B00]/60 bg-[#19120C]/95 hover:border-[#F5B700] hover:bg-[#231910] active:scale-[0.98] text-[#FAF8F5] font-semibold text-sm sm:text-base transition-all"
-              >
-                <span>Cotizar</span>
-                <ArrowUpRight className="w-4 h-4 text-[#F5B700]" />
               </a>
 
               <button

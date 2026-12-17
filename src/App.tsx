@@ -29,7 +29,6 @@ export function App() {
   const [postModal, setPostModal] = useState<GalleryPost | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const [showScrollTop, setShowScrollTop] = useState(false);
-  const [locationVisible, setLocationVisible] = useState(false);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -50,20 +49,6 @@ export function App() {
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  // Hide floating WhatsApp pill once the user reaches #ubicacion (which already shows "Abrir WhatsApp de Pedidos")
-  useEffect(() => {
-    const target = document.getElementById('ubicacion');
-    if (!target) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setLocationVisible(entry.isIntersecting);
-      },
-      { threshold: 0.12 }
-    );
-    observer.observe(target);
-    return () => observer.disconnect();
   }, []);
 
   const showToast = (msg: string) => {
@@ -168,8 +153,8 @@ export function App() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 12, scale: 0.94 }}
               transition={{ duration: 0.22 }}
-              className={`fixed z-30 inline-flex items-center gap-2 pl-2 pr-3.5 py-2 rounded-full border border-[#FF6B00]/65 bg-[#19120C]/95 hover:border-[#F5B700] hover:bg-[#241A10] text-[#FAF8F5] text-xs font-bold shadow-[0_14px_34px_rgba(0,0,0,0.75)] transition-colors ${
-                cartCount > 0 ? 'bottom-20 left-4 sm:left-auto sm:bottom-5 sm:right-6' : 'bottom-5 left-4 sm:left-auto sm:bottom-5 sm:right-6'
+              className={`fixed right-4 sm:right-6 z-30 inline-flex items-center gap-2 pl-2 pr-3.5 py-2 rounded-full border border-[#FF6B00]/65 bg-[#19120C]/95 hover:border-[#F5B700] hover:bg-[#241A10] text-[#FAF8F5] text-xs font-bold shadow-[0_14px_34px_rgba(0,0,0,0.75)] transition-colors ${
+                cartCount > 0 ? 'bottom-20 sm:bottom-5' : 'bottom-5 sm:bottom-5'
               }`}
             >
               <span className="w-7 h-7 rounded-full bg-gradient-to-br from-[#FF6B00] to-[#F5B700] text-[#0D0D0D] inline-flex items-center justify-center shrink-0">
@@ -195,10 +180,8 @@ export function App() {
               transition={{ duration: 0.2 }}
               className={`fixed right-4 sm:right-6 z-30 inline-flex items-center justify-center w-11 h-11 rounded-full border border-[#FF6B00]/65 bg-[#19120C]/95 hover:bg-[#FF6B00] hover:text-[#0D0D0D] text-[#FAF8F5] shadow-[0_10px_28px_rgba(0,0,0,0.75)] transition-colors cursor-pointer ${
                 cartCount > 0
-                  ? 'bottom-20 sm:bottom-20'
-                  : locationVisible
-                    ? 'bottom-5 sm:bottom-6'
-                    : 'bottom-5 sm:bottom-20'
+                  ? 'bottom-32 sm:bottom-20'
+                  : 'bottom-16 sm:bottom-20'
               }`}
             >
               <ArrowUp className="w-5 h-5" />

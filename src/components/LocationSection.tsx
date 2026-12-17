@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import { motion } from 'framer-motion';
-import { MapPin, Clock, Truck, Phone, Globe, ArrowUpRight } from 'lucide-react';
+import { MapPin, Clock, Truck, Phone, Globe } from 'lucide-react';
 import { BRAND_INFO } from '../data/menu';
 import { useDeviceTier } from '../lib/useDeviceTier';
 import { StockLogo } from './StockLogo';
@@ -51,7 +51,7 @@ export const LocationSection: React.FC = () => {
                 Tu Negocio en <span className="text-[#FF6B00]">STOCK.</span>
               </h2>
               <p className="mt-2 text-[#C8C0B4] text-sm sm:text-base max-w-xl">
-                ¿Quieres una página web así para tu restaurante o negocio? Cotiza tu proyecto o visita nuestro sitio oficial.
+                ¿Quieres una página web así para tu restaurante o negocio? Visita nuestro sitio oficial o contáctanos por teléfono.
               </p>
             </div>
 
@@ -122,18 +122,6 @@ export const LocationSection: React.FC = () => {
             </div>
 
             <div className="flex flex-wrap items-center gap-3 pt-2">
-              <motion.a
-                href={BRAND_INFO.quoteUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                whileHover={isLow ? undefined : { y: -2, scale: 1.02 }}
-                whileTap={{ scale: 0.97 }}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-gradient-to-r from-[#FF6B00] to-[#F5B700] hover:brightness-110 text-[#0D0D0D] font-extrabold text-sm transition-all shadow-[0_8px_24px_rgba(255,107,0,0.28)]"
-              >
-                <span>Cotizar</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </motion.a>
-
               <a
                 href={BRAND_INFO.websiteUrl}
                 target="_blank"
@@ -171,13 +159,13 @@ export const LocationSection: React.FC = () => {
                 }}
               />
               <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-2 pointer-events-none">
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#050505]/85 border border-[#FF6B00]/40 backdrop-blur-sm">
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#050505]/90 border border-[#FF6B00]/40">
                   <StockLogo className="w-5 h-5 shrink-0" />
                   <span className="font-display font-extrabold uppercase tracking-wider text-xs text-[#FAF8F5]">
                     STOCK<span className="text-[#FF6B00]">.</span>
                   </span>
                 </div>
-                <span className="px-2.5 py-1 rounded-lg bg-[#050505]/85 border border-[#F5B700]/30 text-[11px] font-semibold text-[#F5B700] backdrop-blur-sm">
+                <span className="px-2.5 py-1 rounded-lg bg-[#050505]/90 border border-[#F5B700]/30 text-[11px] font-semibold text-[#F5B700]">
                   Fast Food Web
                 </span>
               </div>

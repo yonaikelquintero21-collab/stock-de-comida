@@ -1,5 +1,5 @@
 import React from 'react';
-import { Globe, Phone, ArrowUpRight } from 'lucide-react';
+import { Globe, Phone } from 'lucide-react';
 import { BRAND_INFO } from '../data/menu';
 import { StockLogo } from './StockLogo';
 
@@ -28,16 +28,6 @@ export const Footer: React.FC = () => {
           >
             <Globe className="w-4 h-4 text-[#FF6B00]" />
             <span>{BRAND_INFO.websiteLabel}</span>
-          </a>
-
-          <a
-            href={BRAND_INFO.quoteUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-[#F5B700] hover:underline font-semibold"
-          >
-            <span>Cotizar</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
           </a>
 
           <a
