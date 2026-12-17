@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Search, Plus, Minus, Flame, Check } from 'lucide-react';
+import { Search, Plus, Minus, Flame, Check, ChevronDown, ChevronUp } from 'lucide-react';
 import { MENU_ITEMS, type MenuCategory, type MenuItem } from '../data/menu';
 import { useDeviceTier } from '../lib/useDeviceTier';
 
@@ -16,6 +16,8 @@ interface MenuSectionProps {
   onUpdateQty: (itemId: string, variant: string | undefined, delta: number) => void;
   onOpenFlyer: (src: string, title: string) => void;
 }
+
+const INITIAL_TODO_COUNT = 6;
 
 const CATEGORIES: Array<'Todo' | MenuCategory> = [
   'Todo',
@@ -39,6 +41,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
   const [query, setQuery] = useState('');
   const [onlyFavorites, setOnlyFavorites] = useState(false);
   const [selectedVariants, setSelectedVariants] = useState<Record<string, string>>({});
+  const [showAllInTodo, setShowAllInTodo] = useState(false);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -53,6 +56,11 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
     });
   }, [activeCat, query, onlyFavorites]);
 
+  const isTodoDefaultView = activeCat === 'Todo' && query.trim() === '' && !onlyFavorites;
+  const canToggleMore = isTodoDefaultView && filtered.length > INITIAL_TODO_COUNT;
+  const visibleItems =
+    canToggleMore && !showAllInTodo ? filtered.slice(0, INITIAL_TODO_COUNT) : filtered;
+  const remainingCount = filtered.length - INITIAL_TODO_COUNT;
   const getActiveVariant = (item: MenuItem) => {
     if (!item.variants || item.variants.length === 0) return undefined;
     return selectedVariants[item.id] ?? item.variants[0];
@@ -185,8 +193,9 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
             </button>
           </div>
         ) : (
-          <div className="divide-y divide-[#FAF8F5]/12">
-            {filtered.map((item, idx) => {
+          <>
+            <div className="divide-y divide-[#FAF8F5]/12">
+              {visibleItems.map((item, idx) => {
               const activeVariant = getActiveVariant(item);
               const qty = getQtyInCart(item, activeVariant);
 
@@ -321,6 +330,29 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
               );
             })}
           </div>
+
+          {canToggleMore && (
+            <div className="pt-8 flex justify-center">
+              <button
+                type="button"
+                onClick={() => setShowAllInTodo((prev) => !prev)}
+                className="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl border border-[#FF6B00]/55 bg-[#19120C] hover:bg-[#FF6B00] hover:text-[#0D0D0D] text-[#FAF8F5] font-bold text-sm transition-all cursor-pointer shadow-[0_10px_28px_rgba(0,0,0,0.45)]"
+              >
+                {showAllInTodo ? (
+                  <>
+                    <ChevronUp className="w-4 h-4" />
+                    <span>Ver menos platos</span>
+                  </>
+                ) : (
+                  <>
+                    <ChevronDown className="w-4 h-4" />
+                    <span>Ver más platos ({remainingCount} más)</span>
+                  </>
+                )}
+              </button>
+            </div>
+          )}
+          </>
         )}
       </div>
     </section>

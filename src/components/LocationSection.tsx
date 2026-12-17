@@ -146,24 +146,50 @@ export const LocationSection: React.FC = () => {
             </div>
           </motion.div>
 
-          {/* Right Brand Logo Only on Pure Black */}
+          {/* Right Continuous Circuit Video Showcase */}
           <motion.div
-            initial={reducedMotion ? false : { opacity: 0, scale: 0.95 }}
+            initial={reducedMotion ? false : { opacity: 0, scale: 0.96 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true, amount: 'some' }}
             transition={{ duration: isLow ? 0.32 : 0.6, delay: 0.08, ease: EASE_OUT }}
             className="lg:col-span-5 flex items-center justify-center"
           >
-            <div className="relative w-full max-w-[360px] aspect-square rounded-3xl bg-black border border-[#FF6B00]/25 p-8 sm:p-10 flex items-center justify-center shadow-[0_24px_60px_rgba(0,0,0,0.8)] overflow-hidden">
+            <div className="relative w-full aspect-video rounded-2xl bg-[#090909] border border-[#FF6B00]/35 shadow-[0_24px_60px_rgba(0,0,0,0.85),0_0_40px_rgba(255,107,0,0.14)] overflow-hidden">
+              <video
+                src="/videos/stock-circuit.mp4"
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="auto"
+                disablePictureInPicture
+                aria-hidden="true"
+                className="w-full h-full object-contain bg-black pointer-events-none select-none"
+              />
+              {/* Warm burger-palette vignette & rim shading */}
               <div
                 aria-hidden="true"
                 className="absolute inset-0 pointer-events-none"
                 style={{
                   background:
-                    'radial-gradient(circle at 50% 50%, rgba(255,107,0,0.16) 0%, rgba(0,0,0,0) 68%)',
+                    'radial-gradient(ellipse at center, rgba(13,13,13,0) 54%, rgba(13,13,13,0.72) 100%), linear-gradient(180deg, rgba(13,13,13,0.35) 0%, rgba(13,13,13,0) 22%, rgba(13,13,13,0) 76%, rgba(13,13,13,0.65) 100%)',
                 }}
               />
-              <StockLogo className="relative z-10 w-3/4 h-3/4 drop-shadow-[0_14px_30px_rgba(255,107,0,0.22)]" />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 pointer-events-none ring-1 ring-inset ring-[#F5B700]/20 rounded-2xl"
+              />
+              <div className="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between gap-2 pointer-events-none">
+                <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-[#0D0D0D]/80 border border-[#FF6B00]/35 backdrop-blur-sm">
+                  <StockLogo className="w-5 h-5 shrink-0" />
+                  <span className="font-display font-bold uppercase tracking-wider text-xs text-[#FAF8F5]">
+                    STOCK<span className="text-[#FF6B00]">.</span>
+                  </span>
+                </div>
+                <span className="px-2.5 py-1 rounded-lg bg-[#0D0D0D]/80 border border-[#F5B700]/30 text-[11px] font-semibold text-[#F5B700] backdrop-blur-sm">
+                  Demo Activa
+                </span>
+              </div>
             </div>
           </motion.div>
         </div>
