@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { MapPin, Clock, Truck, Phone, Globe, MessageCircle } from 'lucide-react';
 import { BRAND_INFO } from '../data/menu';
@@ -10,15 +10,23 @@ const EASE_OUT: [number, number, number, number] = [0.16, 1, 0.3, 1];
 export const LocationSection: React.FC = () => {
   const { tier, reducedMotion } = useDeviceTier();
   const isLow = tier === 'low' || reducedMotion;
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  useEffect(() => {
+    const el = videoRef.current;
+    if (!el) return;
+    el.play().catch(() => {});
+  }, []);
 
   return (
     <section
       id="ubicacion"
-      className="relative scroll-mt-20 py-12 sm:py-20 overflow-hidden border-t border-[#FAF8F5]/12"
+      className="relative scroll-mt-20 py-12 sm:py-20 overflow-hidden border-t border-[#FAF8F5]/12 bg-[#050505]"
     >
-      {/* Nocturnal Continuous Video Background */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden bg-[#06070B]" aria-hidden="true">
+      {/* Pure Black / Night-Themed Continuous Circuit Video Background */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden bg-[#050505]" aria-hidden="true">
         <video
+          ref={videoRef}
           src="/videos/stock-circuit.mp4"
           autoPlay
           loop
@@ -26,14 +34,18 @@ export const LocationSection: React.FC = () => {
           playsInline
           preload="auto"
           disablePictureInPicture
-          className="w-full h-full object-cover object-center brightness-[0.52] contrast-115 saturate-90 scale-[1.02] select-none"
+          onEnded={(e) => {
+            e.currentTarget.currentTime = 0;
+            void e.currentTarget.play();
+          }}
+          className="w-full h-full object-contain object-center brightness-[0.55] contrast-115 saturate-90 select-none"
         />
-        {/* Night-theme tint + directional readability shading */}
+        {/* Deep obsidian night shading & edge-fade vignette */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(90deg, rgba(6,7,12,0.94) 0%, rgba(7,9,16,0.80) 48%, rgba(8,10,18,0.46) 100%), linear-gradient(180deg, #0D0D0D 0%, rgba(6,8,14,0.35) 20%, rgba(6,8,14,0.38) 80%, #0D0D0D 100%), radial-gradient(circle at 75% 45%, rgba(255,107,0,0.14) 0%, rgba(12,18,34,0.28) 55%, rgba(6,7,12,0.65) 100%)',
+              'linear-gradient(90deg, rgba(5,5,5,0.95) 0%, rgba(5,5,5,0.78) 46%, rgba(5,5,5,0.42) 100%), linear-gradient(180deg, #0D0D0D 0%, rgba(5,5,5,0.32) 18%, rgba(5,5,5,0.35) 82%, #0D0D0D 100%), radial-gradient(ellipse at center, rgba(5,5,5,0) 42%, rgba(5,5,5,0.88) 100%)',
           }}
         />
       </div>
@@ -150,7 +162,7 @@ export const LocationSection: React.FC = () => {
             </div>
           </motion.div>
 
-          {/* Right Translucent Night Brand Emblem */}
+          {/* Right Dark-Themed Burger Showcase with Compact STOCK. Badge */}
           <motion.div
             initial={reducedMotion ? false : { opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
@@ -158,16 +170,33 @@ export const LocationSection: React.FC = () => {
             transition={{ duration: isLow ? 0.32 : 0.6, delay: 0.08, ease: EASE_OUT }}
             className="lg:col-span-5 flex items-center justify-center"
           >
-            <div className="relative w-full max-w-[340px] aspect-square rounded-3xl bg-[#07090E]/65 backdrop-blur-md border border-[#FF6B00]/30 p-8 sm:p-10 flex items-center justify-center shadow-[0_24px_60px_rgba(0,0,0,0.85)] overflow-hidden">
+            <div className="relative w-full max-w-[380px] aspect-[4/5] sm:aspect-square rounded-3xl bg-[#050505] border border-[#FF6B00]/30 shadow-[0_24px_60px_rgba(0,0,0,0.9)] overflow-hidden">
+              <img
+                src="/images/stock-night-burger.jpg"
+                alt="Hamburguesa gourmet sobre fondo oscuro — Demo STOCK."
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover object-center brightness-95 contrast-105"
+              />
               <div
                 aria-hidden="true"
                 className="absolute inset-0 pointer-events-none"
                 style={{
                   background:
-                    'radial-gradient(circle at 50% 50%, rgba(255,107,0,0.16) 0%, rgba(6,8,14,0) 68%)',
+                    'radial-gradient(circle at 50% 45%, rgba(5,5,5,0) 48%, rgba(5,5,5,0.78) 100%), linear-gradient(180deg, rgba(5,5,5,0.25) 0%, rgba(5,5,5,0) 30%, rgba(5,5,5,0.85) 100%)',
                 }}
               />
-              <StockLogo className="relative z-10 w-3/4 h-3/4 drop-shadow-[0_14px_30px_rgba(255,107,0,0.25)]" />
+              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-2 pointer-events-none">
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#050505]/85 border border-[#FF6B00]/40 backdrop-blur-sm">
+                  <StockLogo className="w-5 h-5 shrink-0" />
+                  <span className="font-display font-extrabold uppercase tracking-wider text-xs text-[#FAF8F5]">
+                    STOCK<span className="text-[#FF6B00]">.</span>
+                  </span>
+                </div>
+                <span className="px-2.5 py-1 rounded-lg bg-[#050505]/85 border border-[#F5B700]/30 text-[11px] font-semibold text-[#F5B700] backdrop-blur-sm">
+                  Fast Food Web
+                </span>
+              </div>
             </div>
           </motion.div>
         </div>
