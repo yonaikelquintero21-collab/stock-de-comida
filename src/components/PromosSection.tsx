@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Plus, Flame, Sparkles, ExternalLink, Check, ShoppingBag } from 'lucide-react';
-import { FEATURED_NINE_ITEMS, MENU_ITEMS, BRAND_INFO, type MenuItem } from '../data/menu';
+import { FEATURED_NINE_ITEMS, MENU_ITEMS, type MenuItem } from '../data/menu';
 import type { CartEntry } from './MenuSection';
 import { AnimatedBurger } from './AnimatedBurger';
 import { useDeviceTier } from '../lib/useDeviceTier';
@@ -36,7 +36,7 @@ export const PromosSection: React.FC<PromosSectionProps> = ({
       .reduce((acc, c) => acc + c.quantity, 0);
 
   return (
-    <section id="promos" className="scroll-mt-20 py-12 sm:py-20 px-4 sm:px-8 max-w-7xl mx-auto">
+    <section id="promos" className="scroll-mt-28 lg:scroll-mt-20 py-10 sm:py-20 px-4 sm:px-8 max-w-7xl mx-auto">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-10">
         <div>
           <h2 className="font-display font-extrabold uppercase text-4xl sm:text-5xl text-[#FAF8F5] tracking-tight">
@@ -201,7 +201,7 @@ export const PromosSection: React.FC<PromosSectionProps> = ({
       {/* Interactive House Favorites Band with Real Layered Animated Burger */}
       <div
         id="especialidades"
-        className="scroll-mt-24 mt-8 sm:mt-10 rounded-2xl bg-[#151515]/95 border border-[#F5B700]/35 overflow-hidden grid lg:grid-cols-12 items-center"
+        className="scroll-mt-28 lg:scroll-mt-24 mt-8 sm:mt-10 rounded-2xl bg-[#151515]/95 border border-[#F5B700]/35 overflow-hidden grid lg:grid-cols-12 items-center"
       >
         <div className="lg:col-span-7 p-5 sm:p-8 flex flex-col justify-center gap-5">
           <div>
@@ -210,11 +210,10 @@ export const PromosSection: React.FC<PromosSectionProps> = ({
               <span>Lo Más Pedido en STOCK.</span>
             </div>
             <h3 className="mt-3.5 font-display font-extrabold uppercase text-3xl sm:text-4xl text-[#FAF8F5]">
-              Arma tu pedido al toque por WhatsApp
+              Arma tu pedido al toque
             </h3>
             <p className="mt-2 text-sm sm:text-base text-[#C8C0B4]">
-              Toca cualquiera de nuestras especialidades para sumarla directo a tu comanda y enviar el pedido al{' '}
-              <strong className="text-[#F5B700] font-semibold">{BRAND_INFO.phoneDisplay}</strong>.
+              Toca cualquiera de nuestras especialidades para sumarla directo a tu comanda y enviarla cuando estés listo.
             </p>
           </div>
 

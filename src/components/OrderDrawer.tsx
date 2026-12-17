@@ -143,7 +143,7 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                 Tu comanda está vacía
               </p>
               <p className="text-sm text-[#C8C0B4]">
-                Agrega hamburguesas, broaster, salchipapas o alitas para enviar tu pedido directo al WhatsApp {BRAND_INFO.phoneDisplay}.
+                Agrega hamburguesas, broaster, salchipapas o alitas para enviar tu pedido directo por WhatsApp.
               </p>
               <button
                 type="button"
@@ -323,7 +323,7 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
             {copied && (
               <p className="text-xs font-semibold text-[#F5B700] flex items-center gap-1.5">
                 <Check className="w-4 h-4" />
-                <span>¡Pedido listo! Abriendo WhatsApp ({BRAND_INFO.phoneDisplay})...</span>
+                <span>¡Pedido listo! Abriendo WhatsApp...</span>
               </p>
             )}
 

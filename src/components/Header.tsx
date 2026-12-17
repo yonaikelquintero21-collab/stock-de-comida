@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { ShoppingBag, MessageCircle, Menu, X } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { ShoppingBag, ArrowUpRight } from 'lucide-react';
 import { BRAND_INFO } from '../data/menu';
 import { StockLogo } from './StockLogo';
 
@@ -9,47 +9,75 @@ interface HeaderProps {
 }
 
 const NAV_LINKS = [
-  { label: 'Promos', href: '#promos' },
-  { label: 'Especialidades', href: '#especialidades' },
-  { label: 'Menú', href: '#menu' },
-  { label: 'Galería', href: '#galeria' },
-  { label: 'Ubicación', href: '#ubicacion' },
+  { id: 'promos', label: 'Promos', href: '#promos' },
+  { id: 'especialidades', label: 'Especialidades', href: '#especialidades' },
+  { id: 'menu', label: 'Menú', href: '#menu' },
+  { id: 'galeria', label: 'Galería', href: '#galeria' },
+  { id: 'ubicacion', label: 'Ubicación', href: '#ubicacion' },
 ];
 
 export const Header: React.FC<HeaderProps> = ({ cartCount, onOpenCart }) => {
   const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeId, setActiveId] = useState<string>('promos');
+  const mobilePillRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const handleMobileNav = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible.length > 0) {
+          setActiveId(visible[0].target.id);
+        }
+      },
+      { rootMargin: '-28% 0px -55% 0px', threshold: [0.05, 0.2, 0.45] }
+    );
+
+    NAV_LINKS.forEach((link) => {
+      const el = document.getElementById(link.id);
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const activePill = mobilePillRefs.current[activeId];
+    if (activePill) {
+      activePill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+  }, [activeId]);
+
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     e.preventDefault();
-    setMobileOpen(false);
-    const id = href.replace('#', '');
-    setTimeout(() => {
-      const target = document.getElementById(id);
-      if (target) {
-        const y = target.getBoundingClientRect().top + window.scrollY - 76;
-        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
-      }
-    }, 100);
+    setActiveId(id);
+    const target = document.getElementById(id);
+    if (target) {
+      const offset = window.innerWidth < 1024 ? 112 : 76;
+      const y = target.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+    }
   };
 
   return (
     <header
       className={`fixed top-0 inset-x-0 z-40 transition-colors duration-200 ${
         scrolled
-          ? 'bg-[#0D0D0D]/95 border-b border-[#FF6B00]/25 py-2.5'
-          : 'bg-gradient-to-b from-[#0D0D0D]/95 via-[#0D0D0D]/70 to-transparent py-4'
+          ? 'bg-[#0D0D0D]/95 border-b border-[#FF6B00]/25'
+          : 'bg-gradient-to-b from-[#0D0D0D]/95 via-[#0D0D0D]/80 to-[#0D0D0D]/40 lg:to-transparent'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 flex items-center justify-between gap-2 sm:gap-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 pt-2.5 pb-2 lg:py-3 flex items-center justify-between gap-2 sm:gap-4">
         <a href="#inicio" className="flex items-center gap-2.5 sm:gap-3 group min-w-0">
-          <StockLogo className="w-10 h-10 sm:w-11 sm:h-11 shrink-0 transition-transform duration-200 group-hover:scale-105" />
+          <StockLogo className="w-9 h-9 sm:w-11 sm:h-11 shrink-0 transition-transform duration-200 group-hover:scale-105" />
           <div className="flex flex-col leading-none min-w-0">
             <span className="font-display font-extrabold text-lg sm:text-2xl tracking-wide uppercase text-[#FAF8F5] truncate">
               STOCK<span className="text-[#FF6B00]">.</span>
@@ -62,28 +90,34 @@ export const Header: React.FC<HeaderProps> = ({ cartCount, onOpenCart }) => {
         </a>
 
         <nav aria-label="Navegación principal" className="hidden lg:flex items-center gap-7">
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-sm font-medium text-[#C8C0B4] hover:text-[#FAF8F5] transition-colors py-1 relative after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 hover:after:w-full after:bg-[#FF6B00] after:transition-all"
-            >
-              {link.label}
-            </a>
-          ))}
+          {NAV_LINKS.map((link) => {
+            const isActive = activeId === link.id;
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={(e) => handleNavClick(e, link.id)}
+                className={`text-sm font-medium transition-colors py-1 relative after:absolute after:bottom-0 after:left-0 after:h-[2px] after:bg-[#FF6B00] after:transition-all ${
+                  isActive
+                    ? 'text-[#FAF8F5] after:w-full'
+                    : 'text-[#C8C0B4] hover:text-[#FAF8F5] after:w-0 hover:after:w-full'
+                }`}
+              >
+                {link.label}
+              </a>
+            );
+          })}
         </nav>
 
         <div className="flex items-center gap-2 shrink-0">
           <a
-            href={BRAND_INFO.whatsappDirectUrl}
+            href={BRAND_INFO.quoteUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:inline-flex items-center gap-2 pl-1.5 pr-3.5 py-1.5 rounded-lg border border-[#FF6B00]/55 bg-[#19120C] hover:border-[#F5B700] hover:bg-[#231910] hover:shadow-[0_0_20px_rgba(255,107,0,0.22)] text-xs font-semibold text-[#FAF8F5] transition-all whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-lg border border-[#F5B700]/45 bg-[#19120C] hover:border-[#F5B700] hover:bg-[#231910] text-xs sm:text-sm font-semibold text-[#F5B700] transition-colors whitespace-nowrap"
           >
-            <span className="w-6 h-6 rounded-md bg-gradient-to-br from-[#FF6B00] to-[#F5B700] text-[#0D0D0D] inline-flex items-center justify-center shrink-0">
-              <MessageCircle className="w-3.5 h-3.5" />
-            </span>
-            <span>WhatsApp</span>
+            <span>Cotizar</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
           </a>
 
           <button
@@ -98,43 +132,36 @@ export const Header: React.FC<HeaderProps> = ({ cartCount, onOpenCart }) => {
               {cartCount}
             </span>
           </button>
-
-          <button
-            type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            aria-label={mobileOpen ? 'Cerrar menú' : 'Abrir menú'}
-            className="lg:hidden p-2 rounded-lg border border-[#FAF8F5]/15 bg-[#151515] text-[#FAF8F5] cursor-pointer shrink-0"
-          >
-            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
         </div>
       </div>
 
-      {mobileOpen && (
-        <div className="lg:hidden bg-[#151515] border-t border-[#FAF8F5]/12 px-4 py-4 space-y-2">
-          {NAV_LINKS.map((link) => (
+      {/* Anchored Mobile Section Strip (no hamburger menu) */}
+      <nav
+        aria-label="Secciones"
+        className="lg:hidden border-t border-[#FAF8F5]/10 bg-[#0D0D0D]/90 px-3 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar"
+      >
+        {NAV_LINKS.map((link) => {
+          const isActive = activeId === link.id;
+          return (
             <a
-              key={link.href}
+              key={link.id}
+              ref={(el) => {
+                mobilePillRefs.current[link.id] = el;
+              }}
               href={link.href}
-              onClick={(e) => handleMobileNav(e, link.href)}
-              className="block py-2.5 px-3 rounded-lg text-base font-medium text-[#FAF8F5] hover:bg-[#1E1A17]"
+              onClick={(e) => handleNavClick(e, link.id)}
+              aria-current={isActive ? 'location' : undefined}
+              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 transition-all ${
+                isActive
+                  ? 'bg-[#FF6B00] text-[#0D0D0D] font-bold shadow-[0_0_14px_rgba(255,107,0,0.4)]'
+                  : 'bg-[#151515] text-[#C8C0B4] border border-[#FAF8F5]/12 hover:text-[#FAF8F5]'
+              }`}
             >
               {link.label}
             </a>
-          ))}
-          <a
-            href={BRAND_INFO.whatsappDirectUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2.5 py-2.5 px-3 rounded-lg border border-[#FF6B00]/55 bg-[#19120C] text-[#FAF8F5] font-semibold text-sm"
-          >
-            <span className="w-6 h-6 rounded-md bg-gradient-to-br from-[#FF6B00] to-[#F5B700] text-[#0D0D0D] inline-flex items-center justify-center shrink-0">
-              <MessageCircle className="w-3.5 h-3.5" />
-            </span>
-            <span>Abrir WhatsApp de Pedidos</span>
-          </a>
-        </div>
-      )}
+          );
+        })}
+      </nav>
     </header>
   );
 };

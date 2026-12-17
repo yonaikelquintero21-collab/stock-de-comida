@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { useDeviceTier } from '../lib/useDeviceTier';
 
 interface CircuitVideoBackgroundProps {
   src: string;
@@ -23,6 +24,7 @@ export const CircuitVideoBackground: React.FC<CircuitVideoBackgroundProps> = ({
 }) => {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const { tier, reducedMotion } = useDeviceTier();
 
   useEffect(() => {
     const video = videoRef.current;
@@ -34,22 +36,27 @@ export const CircuitVideoBackground: React.FC<CircuitVideoBackgroundProps> = ({
 
     let rafId = 0;
     let isVisible = true;
+    let lastDraw = 0;
+    const minFrameMs = tier === 'low' ? 50 : 0;
 
-    const renderFrame = () => {
-      if (isVisible && video.readyState >= 2) {
+    const renderFrame = (now: number) => {
+      if (isVisible && video.readyState >= 2 && now - lastDraw >= minFrameMs) {
         if (canvas.width !== video.videoWidth || canvas.height !== video.videoHeight) {
           canvas.width = video.videoWidth || 1280;
           canvas.height = video.videoHeight || 720;
         }
         ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+        lastDraw = now;
       }
-      rafId = requestAnimationFrame(renderFrame);
+      if (!reducedMotion) {
+        rafId = requestAnimationFrame(renderFrame);
+      }
     };
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         isVisible = entry.isIntersecting;
-        if (isVisible) {
+        if (isVisible && !reducedMotion) {
           video.play().catch(() => {});
         }
       },
@@ -60,14 +67,16 @@ export const CircuitVideoBackground: React.FC<CircuitVideoBackgroundProps> = ({
       observer.observe(sectionRef.current);
     }
 
-    video.play().catch(() => {});
+    if (!reducedMotion) {
+      video.play().catch(() => {});
+    }
     rafId = requestAnimationFrame(renderFrame);
 
     return () => {
       cancelAnimationFrame(rafId);
       observer.disconnect();
     };
-  }, [sectionRef]);
+  }, [sectionRef, tier, reducedMotion]);
 
   return (
     <>

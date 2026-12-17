@@ -18,7 +18,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ onAddToCart, onO
   return (
     <section
       id="galeria"
-      className="scroll-mt-20 py-12 sm:py-20 px-4 sm:px-8 max-w-7xl mx-auto border-t border-[#FAF8F5]/12"
+      className="scroll-mt-28 lg:scroll-mt-20 py-10 sm:py-20 px-4 sm:px-8 max-w-7xl mx-auto border-t border-[#FAF8F5]/12"
     >
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-10">
         <div>

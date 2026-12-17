@@ -82,7 +82,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
   return (
     <section
       id="menu"
-      className="relative scroll-mt-20 py-12 sm:py-20 overflow-hidden border-t border-[#FAF8F5]/12 bg-[#080808]"
+      className="relative scroll-mt-28 lg:scroll-mt-20 py-10 sm:py-20 overflow-hidden border-t border-[#FAF8F5]/12 bg-[#080808]"
     >
       {/* Animated Dark Fast-Food Photo Background with Deep Shading */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden bg-[#080808]" aria-hidden="true">

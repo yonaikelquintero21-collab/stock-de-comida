@@ -123,7 +123,7 @@ export function App() {
     });
   };
 
-  const showFloatingWhatsApp = !drawerOpen && !locationVisible;
+  const showFloatingWhatsApp = !drawerOpen;
 
   return (
     <MotionConfig reducedMotion="user">
@@ -155,7 +155,7 @@ export function App() {
 
         <Footer />
 
-        {/* Side Floating WhatsApp Button (auto-hides on #ubicacion where Abrir WhatsApp de Pedidos appears) */}
+        {/* Side Floating WhatsApp Button (#1 of 2 WhatsApp buttons on the site) */}
         <AnimatePresence>
           {showFloatingWhatsApp && (
             <motion.a

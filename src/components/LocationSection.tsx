@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import { motion } from 'framer-motion';
-import { MapPin, Clock, Truck, Phone, Globe, MessageCircle } from 'lucide-react';
+import { MapPin, Clock, Truck, Phone, Globe, ArrowUpRight } from 'lucide-react';
 import { BRAND_INFO } from '../data/menu';
 import { useDeviceTier } from '../lib/useDeviceTier';
 import { StockLogo } from './StockLogo';
@@ -17,7 +17,7 @@ export const LocationSection: React.FC = () => {
     <section
       ref={sectionRef}
       id="ubicacion"
-      className="relative scroll-mt-20 py-12 sm:py-20 overflow-hidden border-t border-[#FAF8F5]/12 bg-[#080808]"
+      className="relative scroll-mt-28 lg:scroll-mt-20 py-10 sm:py-20 overflow-hidden border-t border-[#FAF8F5]/12 bg-[#080808]"
     >
       <CircuitVideoBackground
         src="/videos/stock-circuit.mp4"
@@ -51,7 +51,7 @@ export const LocationSection: React.FC = () => {
                 Tu Negocio en <span className="text-[#FF6B00]">STOCK.</span>
               </h2>
               <p className="mt-2 text-[#C8C0B4] text-sm sm:text-base max-w-xl">
-                ¿Quieres una página web así para tu restaurante o negocio? Contáctanos por WhatsApp o visita nuestro sitio oficial.
+                ¿Quieres una página web así para tu restaurante o negocio? Cotiza tu proyecto o visita nuestro sitio oficial.
               </p>
             </div>
 
@@ -91,7 +91,7 @@ export const LocationSection: React.FC = () => {
                   <Phone className="w-5 h-5 text-[#F5B700] shrink-0 mt-0.5" />
                   <div>
                     <h3 className="font-display font-bold uppercase text-lg text-[#FAF8F5]">
-                      Teléfono / WhatsApp
+                      Teléfono
                     </h3>
                     <a
                       href={`tel:+${BRAND_INFO.phoneRaw}`}
@@ -123,17 +123,15 @@ export const LocationSection: React.FC = () => {
 
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <motion.a
-                href={BRAND_INFO.whatsappDirectUrl}
+                href={BRAND_INFO.quoteUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 whileHover={isLow ? undefined : { y: -2, scale: 1.02 }}
                 whileTap={{ scale: 0.97 }}
-                className="inline-flex items-center gap-2.5 pl-2.5 pr-5 py-2.5 rounded-lg border border-[#FF6B00]/65 bg-[#19120C] hover:border-[#F5B700] hover:bg-[#231910] hover:shadow-[0_0_24px_rgba(255,107,0,0.28)] text-[#FAF8F5] font-bold text-sm transition-all"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-gradient-to-r from-[#FF6B00] to-[#F5B700] hover:brightness-110 text-[#0D0D0D] font-extrabold text-sm transition-all shadow-[0_8px_24px_rgba(255,107,0,0.28)]"
               >
-                <span className="w-7 h-7 rounded-md bg-gradient-to-br from-[#FF6B00] to-[#F5B700] text-[#0D0D0D] inline-flex items-center justify-center shrink-0">
-                  <MessageCircle className="w-4 h-4" />
-                </span>
-                <span>Cotizar por WhatsApp</span>
+                <span>Cotizar</span>
+                <ArrowUpRight className="w-4 h-4" />
               </motion.a>
 
               <a
@@ -156,7 +154,7 @@ export const LocationSection: React.FC = () => {
             transition={{ duration: isLow ? 0.32 : 0.6, delay: 0.08, ease: EASE_OUT }}
             className="lg:col-span-5 flex items-center justify-center"
           >
-            <div className="relative w-full max-w-[380px] aspect-[4/5] sm:aspect-square rounded-3xl bg-[#050505] border border-[#FF6B00]/30 shadow-[0_24px_60px_rgba(0,0,0,0.9)] overflow-hidden">
+            <div className="relative w-full max-w-[380px] aspect-[4/3] sm:aspect-square rounded-3xl bg-[#050505] border border-[#FF6B00]/30 shadow-[0_24px_60px_rgba(0,0,0,0.9)] overflow-hidden">
               <img
                 src="/images/stock-night-burger.jpg"
                 alt="Hamburguesa gourmet sobre fondo oscuro — Demo STOCK."

@@ -35,6 +35,7 @@ export const BRAND_INFO = {
   subtitle: 'Fast Food · Burgers & Grill',
   websiteLabel: 'soy-stock.com',
   websiteUrl: 'https://www.soy-stock.com',
+  quoteUrl: 'https://www.soy-stock.com/#cotizar',
   phoneDisplay: '+58 414-7445867',
   phoneRaw: '584147445867',
   whatsappDirectUrl:
