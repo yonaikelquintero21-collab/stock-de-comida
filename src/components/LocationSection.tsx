@@ -16,20 +16,24 @@ export const LocationSection: React.FC = () => {
       id="ubicacion"
       className="relative scroll-mt-20 py-12 sm:py-20 overflow-hidden border-t border-[#FAF8F5]/12"
     >
-      {/* Nocturnal Food-Truck Stage Background */}
-      <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
-        <img
-          src="/images/location-truck-bg.jpg"
-          alt=""
-          loading="lazy"
-          decoding="async"
-          className="w-full h-full object-cover object-center opacity-55"
+      {/* Nocturnal Continuous Video Background */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden bg-[#06070B]" aria-hidden="true">
+        <video
+          src="/videos/stock-circuit.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          disablePictureInPicture
+          className="w-full h-full object-cover object-center brightness-[0.52] contrast-115 saturate-90 scale-[1.02] select-none"
         />
+        {/* Night-theme tint + directional readability shading */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(90deg, rgba(13,13,13,0.95) 0%, rgba(13,13,13,0.84) 55%, rgba(13,13,13,0.72) 100%), linear-gradient(180deg, #0D0D0D 0%, rgba(13,13,13,0.2) 22%, rgba(13,13,13,0.25) 78%, #0D0D0D 100%)',
+              'linear-gradient(90deg, rgba(6,7,12,0.94) 0%, rgba(7,9,16,0.80) 48%, rgba(8,10,18,0.46) 100%), linear-gradient(180deg, #0D0D0D 0%, rgba(6,8,14,0.35) 20%, rgba(6,8,14,0.38) 80%, #0D0D0D 100%), radial-gradient(circle at 75% 45%, rgba(255,107,0,0.14) 0%, rgba(12,18,34,0.28) 55%, rgba(6,7,12,0.65) 100%)',
           }}
         />
       </div>
@@ -146,50 +150,24 @@ export const LocationSection: React.FC = () => {
             </div>
           </motion.div>
 
-          {/* Right Continuous Circuit Video Showcase */}
+          {/* Right Translucent Night Brand Emblem */}
           <motion.div
-            initial={reducedMotion ? false : { opacity: 0, scale: 0.96 }}
+            initial={reducedMotion ? false : { opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true, amount: 'some' }}
             transition={{ duration: isLow ? 0.32 : 0.6, delay: 0.08, ease: EASE_OUT }}
             className="lg:col-span-5 flex items-center justify-center"
           >
-            <div className="relative w-full aspect-video rounded-2xl bg-[#090909] border border-[#FF6B00]/35 shadow-[0_24px_60px_rgba(0,0,0,0.85),0_0_40px_rgba(255,107,0,0.14)] overflow-hidden">
-              <video
-                src="/videos/stock-circuit.mp4"
-                autoPlay
-                loop
-                muted
-                playsInline
-                preload="auto"
-                disablePictureInPicture
-                aria-hidden="true"
-                className="w-full h-full object-contain bg-black pointer-events-none select-none"
-              />
-              {/* Warm burger-palette vignette & rim shading */}
+            <div className="relative w-full max-w-[340px] aspect-square rounded-3xl bg-[#07090E]/65 backdrop-blur-md border border-[#FF6B00]/30 p-8 sm:p-10 flex items-center justify-center shadow-[0_24px_60px_rgba(0,0,0,0.85)] overflow-hidden">
               <div
                 aria-hidden="true"
                 className="absolute inset-0 pointer-events-none"
                 style={{
                   background:
-                    'radial-gradient(ellipse at center, rgba(13,13,13,0) 54%, rgba(13,13,13,0.72) 100%), linear-gradient(180deg, rgba(13,13,13,0.35) 0%, rgba(13,13,13,0) 22%, rgba(13,13,13,0) 76%, rgba(13,13,13,0.65) 100%)',
+                    'radial-gradient(circle at 50% 50%, rgba(255,107,0,0.16) 0%, rgba(6,8,14,0) 68%)',
                 }}
               />
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 pointer-events-none ring-1 ring-inset ring-[#F5B700]/20 rounded-2xl"
-              />
-              <div className="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between gap-2 pointer-events-none">
-                <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-[#0D0D0D]/80 border border-[#FF6B00]/35 backdrop-blur-sm">
-                  <StockLogo className="w-5 h-5 shrink-0" />
-                  <span className="font-display font-bold uppercase tracking-wider text-xs text-[#FAF8F5]">
-                    STOCK<span className="text-[#FF6B00]">.</span>
-                  </span>
-                </div>
-                <span className="px-2.5 py-1 rounded-lg bg-[#0D0D0D]/80 border border-[#F5B700]/30 text-[11px] font-semibold text-[#F5B700] backdrop-blur-sm">
-                  Demo Activa
-                </span>
-              </div>
+              <StockLogo className="relative z-10 w-3/4 h-3/4 drop-shadow-[0_14px_30px_rgba(255,107,0,0.25)]" />
             </div>
           </motion.div>
         </div>
