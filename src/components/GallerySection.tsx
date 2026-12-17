@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Facebook, Plus, Maximize2 } from 'lucide-react';
+import { Globe, Plus, Maximize2 } from 'lucide-react';
 import { BRAND_INFO, GALLERY_POSTS, MENU_ITEMS, type GalleryPost, type MenuItem } from '../data/menu';
 import { useDeviceTier } from '../lib/useDeviceTier';
 
@@ -31,13 +31,13 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ onAddToCart, onO
         </div>
 
         <a
-          href={BRAND_INFO.facebookUrl}
+          href={BRAND_INFO.websiteUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="self-start md:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-[#FAF8F5]/20 bg-[#151515] hover:border-[#FF6B00] text-sm font-semibold text-[#FAF8F5] transition-colors"
         >
-          <Facebook className="w-4 h-4 text-[#FF6B00]" />
-          <span>Seguir en Facebook</span>
+          <Globe className="w-4 h-4 text-[#FF6B00]" />
+          <span>Ver Portafolio STOCK.</span>
         </a>
       </div>
 

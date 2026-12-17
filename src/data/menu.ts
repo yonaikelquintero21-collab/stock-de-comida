@@ -31,25 +31,25 @@ export interface GalleryPost {
 }
 
 export const BRAND_INFO = {
-  title: 'Lux Bur',
-  subtitle: 'Coffe & Snack · Fast Food',
-  facebookHandle: 'LuxBurExpress',
-  facebookUrl: 'https://www.facebook.com/LuxBurExpress/',
-  phoneDisplay: '+51 923 557 633',
-  phoneRaw: '51923557633',
-  whatsappDirectUrl: 'https://wa.me/message/XFUPUP36QRCOJ1',
-  email: 'smneyra060202r@gmail.com',
-  slogan: 'Fast Food · Coffe and Snack',
+  title: 'STOCK.',
+  subtitle: 'Fast Food · Burgers & Grill',
+  websiteLabel: 'soy-stock.com',
+  websiteUrl: 'https://www.soy-stock.com',
+  phoneDisplay: '+58 414-7445867',
+  phoneRaw: '584147445867',
+  whatsappDirectUrl:
+    'https://wa.me/584147445867?text=Hola%20Stock%2C%20quiero%20cotizar%20una%20p%C3%A1gina%20web%20o%20flyer',
+  slogan: 'Fast Food · Burgers & Grill',
   motto: 'Broaster, Burgers & Más',
-  locationShort: 'Av. Salvador Allende 203, Frente a la Sunat',
+  locationShort: 'Web Demo para Negocios · soy-stock.com',
   locationDetail:
-    'Av. Salvador Allende 203, Frente a la Sunat (Segundo Portón), por Pollería Ben Hur, Pucallpa, Perú',
+    'Personalizamos esta página web con el nombre, logo, dirección exacta, carta y precios de tu restaurante o negocio de comida rápida.',
   deliveryInfo:
-    'Delivery coordinado por WhatsApp en Pucallpa, Yarinacocha, Manantay y Pucallpillo.',
+    'Delivery coordinado directo por WhatsApp con zonas, horarios y métodos de pago configurables para tu ciudad.',
   hoursPrimary: '5:00 PM – 11:40 PM',
   hoursSurprise: '7:00 AM – 12:30 PM',
   hoursNote:
-    'Fast Food todos los días de 5:00 PM a 11:40 PM. Desayunos y Cajitas Sorpresas de 7:00 AM a 12:30 PM (pedidos con 1 día de anticipación).',
+    'Horario de muestra configurable: atención diaria de Fast Food, entregas programadas o pedidos especiales por encargo.',
 };
 
 export const MENU_ITEMS: MenuItem[] = [
@@ -105,7 +105,7 @@ export const MENU_ITEMS: MenuItem[] = [
   // Hamburguesas
   {
     id: 'burger-clasica',
-    name: 'Hamburguesa Clásica Lux Bur',
+    name: 'Hamburguesa Clásica Stock',
     category: 'Hamburguesas',
     description:
       'Carne jugosa a la plancha con queso fundido, lechuga, tomate, papitas al hilo y salsas de la casa.',
@@ -117,7 +117,7 @@ export const MENU_ITEMS: MenuItem[] = [
   },
   {
     id: 'burger-royal',
-    name: 'Hamburguesa Royal Lux Bur',
+    name: 'Hamburguesa Royal Stock',
     category: 'Hamburguesas',
     description:
       'Carne a la plancha con huevo frito, queso derretido, jamón, vegetales frescos y cremas.',
@@ -152,7 +152,7 @@ export const MENU_ITEMS: MenuItem[] = [
   },
   {
     id: 'burger-triple',
-    name: 'Triple Lux Bur',
+    name: 'Triple Stock Burger',
     category: 'Hamburguesas',
     description:
       'Triple carne con triple queso, tocino y papas fritas para los de buen apetito.',
@@ -199,8 +199,8 @@ export const MENU_ITEMS: MenuItem[] = [
 
   // Salchipapas y Hot Dogs
   {
-    id: 'salchipapas-luxbur',
-    name: 'Salchipapas Lux Bur',
+    id: 'salchipapas-stock',
+    name: 'Salchipapas Stock',
     category: 'Salchipapas y Hot Dogs',
     description:
       'Papas fritas doradas con hot dog en rodajas, baño de queso cheddar fundido y cremas de la casa.',
@@ -223,7 +223,7 @@ export const MENU_ITEMS: MenuItem[] = [
 
   // Frappes y Bebidas
   {
-    id: 'frappes-luxbur',
+    id: 'frappes-stock',
     name: 'Frappes & Bebidas Frías',
     category: 'Frappes y Bebidas',
     description:
@@ -240,7 +240,7 @@ export const FEATURED_NINE_ITEMS = [
   { name: 'Hamburguesa Royal', note: 'Con huevo y queso', menuItemId: 'burger-royal' },
   { name: 'Doble Especial', note: 'Doble carne + tocino', menuItemId: 'burger-doble-especial' },
   { name: 'Pollo Broaster', note: 'Crujiente con papas', menuItemId: 'pollo-broaster' },
-  { name: 'Salchipapas', note: 'Con cheddar fundido', menuItemId: 'salchipapas-luxbur' },
+  { name: 'Salchipapas', note: 'Con cheddar fundido', menuItemId: 'salchipapas-stock' },
   { name: 'Alitas Mixtas', note: 'BBQ, Crispy o Acevichada', menuItemId: 'alitas-salsas' },
   { name: 'Alitas + Tacacho', note: 'Especial de la casa', menuItemId: 'promo-alitas-tacacho' },
   { name: 'Club Sándwich', note: 'Ideal para compartir', menuItemId: 'club-sandwich' },
@@ -251,15 +251,15 @@ export const GALLERY_POSTS: GalleryPost[] = [
   {
     id: 'gal-alitas-tacacho',
     title: 'Alitas Mixtas con Tacacho',
-    date: 'Especial Lux Bur',
-    caption: 'Nuestras alitas mixtas servidas con tacacho dorado y ensalada fresca en Pucallpa.',
+    date: 'Especial de la Casa',
+    caption: 'Nuestras alitas mixtas servidas con tacacho dorado y ensalada fresca recién preparada.',
     image: '/images/luxbur-cover.jpg',
-    categoryLabel: 'Especialidad Local',
+    categoryLabel: 'Especialidad',
     linkedMenuItemId: 'promo-alitas-tacacho',
   },
   {
     id: 'gal-triple',
-    title: 'Triple Lux Bur & Papas',
+    title: 'Triple Burger & Papas',
     date: 'Fast Food',
     caption: 'Triple carne a la plancha con queso fundido, tocino y papas fritas crujientes.',
     image: '/images/burger-triple-hd.jpg',
@@ -313,7 +313,7 @@ export const GALLERY_POSTS: GalleryPost[] = [
   },
   {
     id: 'gal-clasica',
-    title: 'Clásica Lux Bur',
+    title: 'Clásica Burger',
     date: 'Todos los días',
     caption: 'Pan con ajonjolí, carne jugosa, queso fundido, vegetales frescos y salsas.',
     image: '/images/burger-sencilla-hd.jpg',

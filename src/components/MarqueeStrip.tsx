@@ -3,13 +3,13 @@ import { Flame } from 'lucide-react';
 import { useDeviceTier } from '../lib/useDeviceTier';
 
 const ITEMS = [
-  'LUX BUR · COFFE & SNACK',
-  'AV. SALVADOR ALLENDE 203 · FRENTE A LA SUNAT',
+  'STOCK. · PÁGINAS WEB & FLYERS',
+  'SOY-STOCK.COM · DEMO FAST FOOD',
   'BROASTER · HAMBURGUESAS · SALCHIPAPAS',
   'ALITAS MIXTAS CON TACACHO',
   'CAJITAS SORPRESAS POR PEDIDO',
-  'DELIVERY PUCALLPA · YARINACOCHA · MANANTAY',
-  'FAST FOOD TODOS LOS DÍAS 5 PM – 11:40 PM',
+  'PEDIDOS DIRECTOS POR WHATSAPP',
+  'DISEÑO WEB PARA TU RESTAURANTE',
 ];
 
 export const MarqueeStrip: React.FC = () => {

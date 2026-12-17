@@ -90,7 +90,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-7 sm:mb-8">
           <div>
             <h2 className="font-display font-extrabold uppercase text-4xl sm:text-5xl text-[#FAF8F5] tracking-tight">
-              Carta <span className="text-[#FF6B00]">Lux Bur</span>
+              Carta <span className="text-[#FF6B00]">STOCK.</span>
             </h2>
             <p className="mt-2 text-[#C8C0B4] max-w-2xl text-sm sm:text-base">
               Arma tu pedido con broaster, hamburguesas, salchipapas, alitas mixtas, frappes o cajitas sorpresas y envíalo directo a nuestro WhatsApp.

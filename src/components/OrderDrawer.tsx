@@ -7,8 +7,8 @@ interface OrderDrawerProps {
   open: boolean;
   onClose: () => void;
   cart: CartEntry[];
-  paymentMethod: 'Yape / Plin' | 'Efectivo (Soles)' | 'Transferencia';
-  onChangePaymentMethod: (method: 'Yape / Plin' | 'Efectivo (Soles)' | 'Transferencia') => void;
+  paymentMethod: 'Pago Móvil' | 'Efectivo' | 'Transferencia';
+  onChangePaymentMethod: (method: 'Pago Móvil' | 'Efectivo' | 'Transferencia') => void;
   onUpdateQty: (itemId: string, variant: string | undefined, delta: number) => void;
   onRemove: (itemId: string, variant: string | undefined) => void;
   onClear: () => void;
@@ -32,8 +32,8 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
   onRemove,
   onClear,
 }) => {
-  const [fulfillment, setFulfillment] = useState<'Delivery Pucallpa' | 'Retiro en Local (Sunat)'>(
-    'Delivery Pucallpa'
+  const [fulfillment, setFulfillment] = useState<'Delivery a Domicilio' | 'Retiro en Local'>(
+    'Delivery a Domicilio'
   );
   const [customerNote, setCustomerNote] = useState('');
   const [copied, setCopied] = useState(false);
@@ -64,7 +64,7 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
 
   const buildOrderMessage = () => {
     const lines = [
-      `¡Hola *Lux Bur*! Quiero hacer el siguiente pedido:`,
+      `¡Hola *STOCK.*! Quiero hacer el siguiente pedido:`,
       '',
       ...cart.map((entry) => {
         const variantStr = entry.variant ? ` (${entry.variant})` : '';
@@ -112,7 +112,7 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
       className="fixed inset-0 z-50 flex justify-end bg-black/75"
       role="dialog"
       aria-modal="true"
-      aria-label="Tu Pedido en Lux Bur"
+      aria-label="Tu Pedido en STOCK."
     >
       <div className="fixed inset-0" onClick={onClose} aria-hidden="true" />
 
@@ -122,7 +122,7 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
           <div className="flex items-center gap-2.5">
             <ShoppingBag className="w-5 h-5 text-[#FF6B00]" />
             <h2 className="font-display font-extrabold uppercase text-2xl text-[#FAF8F5]">
-              Tu Pedido · Lux Bur
+              Tu Pedido · STOCK.
             </h2>
           </div>
           <button
@@ -221,7 +221,7 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                     Modalidad de entrega
                   </p>
                   <div role="group" aria-labelledby="fulfillment-label" className="grid grid-cols-2 gap-2">
-                    {(['Delivery Pucallpa', 'Retiro en Local (Sunat)'] as const).map((opt) => (
+                    {(['Delivery a Domicilio', 'Retiro en Local'] as const).map((opt) => (
                       <button
                         key={opt}
                         type="button"
@@ -246,7 +246,7 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                     Forma de pago preferida
                   </p>
                   <div role="group" aria-labelledby="payment-label" className="grid grid-cols-3 gap-2">
-                    {(['Yape / Plin', 'Efectivo (Soles)', 'Transferencia'] as const).map((pay) => (
+                    {(['Pago Móvil', 'Efectivo', 'Transferencia'] as const).map((pay) => (
                       <button
                         key={pay}
                         type="button"
@@ -299,7 +299,7 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                     rows={2}
                     value={customerNote}
                     onChange={(e) => setCustomerNote(e.target.value)}
-                    placeholder="Ej: Yarinacocha / Av. Salvador Allende / Todas las cremas..."
+                    placeholder="Ej: Dirección de entrega / Todas las cremas..."
                     className="w-full rounded-lg bg-[#151515] border border-[#FAF8F5]/14 px-3 py-2 text-sm text-[#FAF8F5] placeholder:text-[#9A9186] focus:border-[#FF6B00] focus:outline-none"
                   />
                 </div>
@@ -316,7 +316,7 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                 {hasUnpricedItems ? 'Monto final:' : 'Total estimado:'}
               </span>
               <span className="font-display font-extrabold text-2xl text-[#F5B700] tabular-nums">
-                {knownSubtotal > 0 ? `S/ ${knownSubtotal}` : 'Confirmar en WhatsApp'}
+                {knownSubtotal > 0 ? `$${knownSubtotal}` : 'Confirmar en WhatsApp'}
               </span>
             </div>
 

@@ -16,9 +16,9 @@ export const Hero: React.FC<HeroProps> = ({ onQuickAddClassic }) => {
 
   const facts = [
     { icon: MapPin, text: BRAND_INFO.locationShort, gold: false },
-    { icon: Truck, text: 'Delivery Pucallpa, Yarinacocha y Manantay', gold: false },
-    { icon: Gift, text: 'Cajitas Sorpresas · 7:00 AM – 12:30 PM', gold: true },
-    { icon: Clock, text: `Fast Food diario: ${BRAND_INFO.hoursPrimary}`, gold: false },
+    { icon: Truck, text: 'Pedidos directos a tu WhatsApp', gold: false },
+    { icon: Gift, text: 'Combos, Promos & Cajitas Sorpresas', gold: true },
+    { icon: Clock, text: `Horario demo: ${BRAND_INFO.hoursPrimary}`, gold: false },
   ];
 
   return (
@@ -35,7 +35,7 @@ export const Hero: React.FC<HeroProps> = ({ onQuickAddClassic }) => {
       >
         <img
           src="/images/hero-bg.jpg"
-          alt="Hamburguesa doble con queso fundido, tocino y papitas de Lux Bur"
+          alt="Hamburguesa doble con queso fundido, tocino y papitas — Demo STOCK."
           decoding="async"
           className="w-full h-full object-cover object-[70%_center] sm:object-right"
         />
@@ -59,7 +59,7 @@ export const Hero: React.FC<HeroProps> = ({ onQuickAddClassic }) => {
               className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-[#19120C]/90 border border-[#FF6B00]/45 text-xs font-semibold text-[#FAF8F5]"
             >
               <span className={`w-2 h-2 rounded-full bg-[#FF6B00] ${reducedMotion ? '' : 'animate-pulse'}`} />
-              <span>{BRAND_INFO.slogan} · Pucallpa</span>
+              <span>{BRAND_INFO.slogan} · {BRAND_INFO.websiteLabel}</span>
             </motion.div>
 
             <h1 className="font-display font-extrabold uppercase tracking-tight leading-[0.88] text-[clamp(3.6rem,9.5vw,6.2rem)] text-[#FAF8F5] flex flex-wrap gap-x-4">
@@ -70,7 +70,7 @@ export const Hero: React.FC<HeroProps> = ({ onQuickAddClassic }) => {
                   transition={{ duration: isLow ? 0.4 : 0.65, delay: 0.08, ease: EASE_OUT }}
                   className="inline-block"
                 >
-                  LUX
+                  STOCK
                 </motion.span>
               </span>
               <span className="overflow-hidden inline-block">
@@ -80,7 +80,7 @@ export const Hero: React.FC<HeroProps> = ({ onQuickAddClassic }) => {
                   transition={{ duration: isLow ? 0.4 : 0.65, delay: 0.16, ease: EASE_OUT }}
                   className="inline-block text-[#FF6B00]"
                 >
-                  BUR
+                  BURGER
                 </motion.span>
               </span>
             </h1>
@@ -91,12 +91,12 @@ export const Hero: React.FC<HeroProps> = ({ onQuickAddClassic }) => {
               transition={{ duration: isLow ? 0.35 : 0.55, delay: 0.22, ease: EASE_OUT }}
               className="max-w-xl text-base sm:text-xl text-[#EAE4DC] leading-relaxed font-normal"
             >
-              Fast Food al momento en{' '}
+              Página web profesional para{' '}
               <strong className="font-semibold text-[#FAF8F5]">
-                Av. Salvador Allende 203, Frente a la Sunat, Pucallpa
+                hamburgueserías, fast food y restaurantes
               </strong>
               . Broaster, hamburguesas, salchipapas, alitas mixtas, frappes y{' '}
-              <span className="text-[#F5B700] font-semibold">cajitas sorpresas a pedido</span>.
+              <span className="text-[#F5B700] font-semibold">pedidos al instante por WhatsApp</span>.
             </motion.p>
 
             <motion.div
@@ -149,7 +149,7 @@ export const Hero: React.FC<HeroProps> = ({ onQuickAddClassic }) => {
             >
               <img
                 src="/images/luxbur-cover.jpg"
-                alt="Alitas Mixtas con Tacacho de Lux Bur"
+                alt="Alitas Mixtas con Tacacho — Especialidad Demo"
                 decoding="async"
                 className="w-16 h-16 rounded-lg object-cover shrink-0"
               />

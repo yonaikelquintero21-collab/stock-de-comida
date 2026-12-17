@@ -114,14 +114,14 @@ export const AnimatedBurger: React.FC<AnimatedBurgerProps> = ({ tier, reducedMot
             }
           />
 
-          {/* Orbiting Lux Bur golden badges */}
+          {/* Orbiting STOCK. golden badges */}
           <motion.div
             aria-hidden="true"
             animate={allowIdle ? { y: [-5, 5, -5] } : undefined}
             transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
             className="absolute top-[14%] -left-3 w-8 h-8 rounded-full bg-[#F5B700] text-[#0D0D0D] font-extrabold text-xs flex items-center justify-center shadow-[0_4px_16px_rgba(245,183,0,0.45)] z-[60]"
           >
-            LUX
+            S.
           </motion.div>
           <motion.div
             aria-hidden="true"

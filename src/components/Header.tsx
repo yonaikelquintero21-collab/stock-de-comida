@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ShoppingBag, MessageCircle, Menu, X } from 'lucide-react';
 import { BRAND_INFO } from '../data/menu';
+import { StockLogo } from './StockLogo';
 
 interface HeaderProps {
   cartCount: number;
@@ -48,18 +49,14 @@ export const Header: React.FC<HeaderProps> = ({ cartCount, onOpenCart }) => {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-8 flex items-center justify-between gap-2 sm:gap-4">
         <a href="#inicio" className="flex items-center gap-2.5 sm:gap-3 group min-w-0">
-          <img
-            src="/images/luxbur-emblem.jpg"
-            alt="Logo Lux Bur"
-            className="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover border border-[#F5B700]/75 shrink-0 bg-black"
-          />
+          <StockLogo className="w-10 h-10 sm:w-11 sm:h-11 shrink-0 transition-transform duration-200 group-hover:scale-105" />
           <div className="flex flex-col leading-none min-w-0">
             <span className="font-display font-extrabold text-lg sm:text-2xl tracking-wide uppercase text-[#FAF8F5] truncate">
-              LUX <span className="text-[#FF6B00]">BUR</span>
+              STOCK<span className="text-[#FF6B00]">.</span>
             </span>
             <span className="text-[11px] font-medium tracking-wider text-[#C8C0B4] truncate">
-              Coffe &amp; Snack
-              <span className="hidden sm:inline"> · Pucallpa</span>
+              Fast Food
+              <span className="hidden sm:inline"> · {BRAND_INFO.websiteLabel}</span>
             </span>
           </div>
         </a>

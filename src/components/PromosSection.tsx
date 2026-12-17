@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Plus, Flame, Sparkles, ExternalLink, Check, ShoppingBag } from 'lucide-react';
-import { FEATURED_NINE_ITEMS, MENU_ITEMS, type MenuItem } from '../data/menu';
+import { FEATURED_NINE_ITEMS, MENU_ITEMS, BRAND_INFO, type MenuItem } from '../data/menu';
 import type { CartEntry } from './MenuSection';
 import { AnimatedBurger } from './AnimatedBurger';
 import { useDeviceTier } from '../lib/useDeviceTier';
@@ -43,7 +43,7 @@ export const PromosSection: React.FC<PromosSectionProps> = ({
             Combos de la Casa y <span className="text-[#FF6B00]">Especialidades</span>
           </h2>
           <p className="mt-2 text-[#C8C0B4] max-w-2xl text-sm sm:text-base">
-            Favoritos de Lux Bur en Pucallpa: alitas mixtas con tacacho, combos para compartir y cajitas sorpresas por encargo.
+            Especialidades de la carta demo: alitas mixtas con tacacho, combos para compartir y cajitas sorpresas por encargo.
           </p>
         </div>
         <a
@@ -69,13 +69,13 @@ export const PromosSection: React.FC<PromosSectionProps> = ({
             <button
               type="button"
               onClick={() =>
-                onOpenFlyer('/images/luxbur-cover.jpg', 'Alitas Mixtas con Tacacho — Lux Bur')
+                onOpenFlyer('/images/luxbur-cover.jpg', 'Alitas Mixtas con Tacacho — Especialidad')
               }
               className="sm:col-span-6 relative h-56 sm:h-auto sm:min-h-[260px] overflow-hidden cursor-zoom-in group text-left bg-[#0D0D0D]"
             >
               <img
                 src="/images/luxbur-cover.jpg"
-                alt="Alitas Mixtas con Tacacho de Lux Bur"
+                alt="Alitas Mixtas con Tacacho"
                 decoding="async"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
               />
@@ -86,7 +86,7 @@ export const PromosSection: React.FC<PromosSectionProps> = ({
                 <div className="flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#FF6B00]">
                     <Flame className="w-4 h-4" />
-                    Especialidad Lux Bur
+                    Especialidad de la Casa
                   </span>
                   <span className="text-xs font-bold uppercase tracking-wide text-[#F5B700]">
                     Consultar
@@ -207,14 +207,14 @@ export const PromosSection: React.FC<PromosSectionProps> = ({
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F5B700] text-[#0D0D0D] text-xs font-extrabold uppercase tracking-wide">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>Lo Más Pedido en Lux Bur</span>
+              <span>Lo Más Pedido en STOCK.</span>
             </div>
             <h3 className="mt-3.5 font-display font-extrabold uppercase text-3xl sm:text-4xl text-[#FAF8F5]">
               Arma tu pedido al toque por WhatsApp
             </h3>
             <p className="mt-2 text-sm sm:text-base text-[#C8C0B4]">
-              Toca cualquiera de nuestras especialidades para sumarla directo a tu comanda y coordinar el delivery al{' '}
-              <strong className="text-[#F5B700] font-semibold">+51 923 557 633</strong>.
+              Toca cualquiera de nuestras especialidades para sumarla directo a tu comanda y enviar el pedido al{' '}
+              <strong className="text-[#F5B700] font-semibold">{BRAND_INFO.phoneDisplay}</strong>.
             </p>
           </div>
 

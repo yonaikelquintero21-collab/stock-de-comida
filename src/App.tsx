@@ -22,8 +22,8 @@ export function App() {
   const { tier, reducedMotion } = useDeviceTier();
   const [cart, setCart] = useState<CartEntry[]>([]);
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const [paymentMethod, setPaymentMethod] = useState<'Yape / Plin' | 'Efectivo (Soles)' | 'Transferencia'>(
-    'Yape / Plin'
+  const [paymentMethod, setPaymentMethod] = useState<'Pago Móvil' | 'Efectivo' | 'Transferencia'>(
+    'Pago Móvil'
   );
   const [flyerModal, setFlyerModal] = useState<FlyerModalState | null>(null);
   const [postModal, setPostModal] = useState<GalleryPost | null>(null);
@@ -163,7 +163,7 @@ export function App() {
               href={BRAND_INFO.whatsappDirectUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Escribir por WhatsApp a Lux Bur"
+              aria-label="Escribir por WhatsApp a STOCK."
               initial={reducedMotion ? false : { opacity: 0, y: 12, scale: 0.94 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 12, scale: 0.94 }}

@@ -1,8 +1,9 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { MapPin, Clock, Truck, Phone, Mail, MessageCircle, Facebook } from 'lucide-react';
+import { MapPin, Clock, Truck, Phone, Globe, MessageCircle } from 'lucide-react';
 import { BRAND_INFO } from '../data/menu';
 import { useDeviceTier } from '../lib/useDeviceTier';
+import { StockLogo } from './StockLogo';
 
 const EASE_OUT: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
@@ -45,10 +46,10 @@ export const LocationSection: React.FC = () => {
           >
             <div>
               <h2 className="font-display font-extrabold uppercase text-4xl sm:text-5xl text-[#FAF8F5] tracking-tight">
-                Encuéntranos en <span className="text-[#FF6B00]">Pucallpa</span>
+                Tu Negocio en <span className="text-[#FF6B00]">STOCK.</span>
               </h2>
               <p className="mt-2 text-[#C8C0B4] text-sm sm:text-base max-w-xl">
-                Visítanos frente a la Sunat o coordina tu pedido por WhatsApp o correo electrónico.
+                ¿Quieres una página web así para tu restaurante o negocio? Contáctanos por WhatsApp o visita nuestro sitio oficial.
               </p>
             </div>
 
@@ -57,7 +58,7 @@ export const LocationSection: React.FC = () => {
                 <MapPin className="w-5 h-5 text-[#FF6B00] shrink-0 mt-0.5" />
                 <div>
                   <h3 className="font-display font-bold uppercase text-xl text-[#FAF8F5]">
-                    Dirección Exacta
+                    Personalización Total
                   </h3>
                   <p className="text-sm text-[#C8C0B4] mt-0.5">{BRAND_INFO.locationDetail}</p>
                 </div>
@@ -67,7 +68,7 @@ export const LocationSection: React.FC = () => {
                 <Clock className="w-5 h-5 text-[#FF6B00] shrink-0 mt-0.5" />
                 <div>
                   <h3 className="font-display font-bold uppercase text-xl text-[#FAF8F5]">
-                    Horarios de Atención · {BRAND_INFO.hoursPrimary}
+                    Horarios Configurables · {BRAND_INFO.hoursPrimary}
                   </h3>
                   <p className="text-sm text-[#C8C0B4] mt-0.5">{BRAND_INFO.hoursNote}</p>
                 </div>
@@ -77,7 +78,7 @@ export const LocationSection: React.FC = () => {
                 <Truck className="w-5 h-5 text-[#FF6B00] shrink-0 mt-0.5" />
                 <div>
                   <h3 className="font-display font-bold uppercase text-xl text-[#FAF8F5]">
-                    Zonas de Delivery
+                    Delivery y Pedidos Online
                   </h3>
                   <p className="text-sm text-[#C8C0B4] mt-0.5">{BRAND_INFO.deliveryInfo}</p>
                 </div>
@@ -100,16 +101,18 @@ export const LocationSection: React.FC = () => {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Mail className="w-5 h-5 text-[#F5B700] shrink-0 mt-0.5" />
+                  <Globe className="w-5 h-5 text-[#F5B700] shrink-0 mt-0.5" />
                   <div className="min-w-0">
                     <h3 className="font-display font-bold uppercase text-lg text-[#FAF8F5]">
-                      Correo Electrónico
+                      Sitio Web Oficial
                     </h3>
                     <a
-                      href={`mailto:${BRAND_INFO.email}`}
+                      href={BRAND_INFO.websiteUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="text-sm text-[#F5B700] hover:underline break-all"
                     >
-                      {BRAND_INFO.email}
+                      {BRAND_INFO.websiteLabel}
                     </a>
                   </div>
                 </div>
@@ -128,22 +131,22 @@ export const LocationSection: React.FC = () => {
                 <span className="w-7 h-7 rounded-md bg-gradient-to-br from-[#FF6B00] to-[#F5B700] text-[#0D0D0D] inline-flex items-center justify-center shrink-0">
                   <MessageCircle className="w-4 h-4" />
                 </span>
-                <span>Abrir WhatsApp de Pedidos</span>
+                <span>Cotizar por WhatsApp</span>
               </motion.a>
 
               <a
-                href={BRAND_INFO.facebookUrl}
+                href={BRAND_INFO.websiteUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-[#FAF8F5]/20 bg-[#151515]/90 hover:border-[#F5B700] text-[#FAF8F5] font-semibold text-sm transition-colors"
               >
-                <Facebook className="w-4 h-4 text-[#F5B700]" />
-                <span>Facebook</span>
+                <Globe className="w-4 h-4 text-[#F5B700]" />
+                <span>soy-stock.com</span>
               </a>
             </div>
           </motion.div>
 
-          {/* Right Brand Logo Only on Pure Black (No extra text/Facebook inside the logo) */}
+          {/* Right Brand Logo Only on Pure Black */}
           <motion.div
             initial={reducedMotion ? false : { opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
@@ -151,20 +154,16 @@ export const LocationSection: React.FC = () => {
             transition={{ duration: isLow ? 0.32 : 0.6, delay: 0.08, ease: EASE_OUT }}
             className="lg:col-span-5 flex items-center justify-center"
           >
-            <div className="relative w-full max-w-[360px] aspect-square rounded-3xl bg-black border border-[#FF6B00]/25 p-6 sm:p-8 flex items-center justify-center shadow-[0_24px_60px_rgba(0,0,0,0.8)] overflow-hidden">
+            <div className="relative w-full max-w-[360px] aspect-square rounded-3xl bg-black border border-[#FF6B00]/25 p-8 sm:p-10 flex items-center justify-center shadow-[0_24px_60px_rgba(0,0,0,0.8)] overflow-hidden">
               <div
                 aria-hidden="true"
                 className="absolute inset-0 pointer-events-none"
                 style={{
                   background:
-                    'radial-gradient(circle at 50% 50%, rgba(255,107,0,0.14) 0%, rgba(0,0,0,0) 68%)',
+                    'radial-gradient(circle at 50% 50%, rgba(255,107,0,0.16) 0%, rgba(0,0,0,0) 68%)',
                 }}
               />
-              <img
-                src="/images/luxbur-emblem.jpg"
-                alt="Logo Lux Bur"
-                className="relative z-10 w-full h-full object-contain"
-              />
+              <StockLogo className="relative z-10 w-3/4 h-3/4 drop-shadow-[0_14px_30px_rgba(255,107,0,0.22)]" />
             </div>
           </motion.div>
         </div>

@@ -1,44 +1,33 @@
 import React from 'react';
-import { Facebook, MessageCircle, Mail } from 'lucide-react';
+import { Globe, MessageCircle } from 'lucide-react';
 import { BRAND_INFO } from '../data/menu';
+import { StockLogo } from './StockLogo';
 
 export const Footer: React.FC = () => {
   return (
     <footer className="border-t border-[#FAF8F5]/12 bg-[#0A0A0A] py-10 px-4 sm:px-8">
       <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
         <div className="flex items-center gap-3">
-          <img
-            src="/images/luxbur-emblem.jpg"
-            alt="Logo Lux Bur"
-            className="w-10 h-10 rounded-full object-cover border border-[#F5B700]/65 bg-black"
-          />
+          <StockLogo className="w-10 h-10 shrink-0" />
           <div>
             <p className="font-display font-extrabold uppercase text-xl text-[#FAF8F5]">
-              LUX <span className="text-[#FF6B00]">BUR</span>
+              STOCK<span className="text-[#FF6B00]">.</span>
             </p>
             <p className="text-xs text-[#C8C0B4]">
-              {BRAND_INFO.locationShort} · Pucallpa, Perú
+              Páginas Web &amp; Flyers · {BRAND_INFO.websiteLabel}
             </p>
           </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-4 text-xs text-[#C8C0B4]">
           <a
-            href={BRAND_INFO.facebookUrl}
+            href={BRAND_INFO.websiteUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 hover:text-[#FAF8F5] transition-colors"
           >
-            <Facebook className="w-4 h-4 text-[#FF6B00]" />
-            <span>{BRAND_INFO.facebookHandle}</span>
-          </a>
-
-          <a
-            href={`mailto:${BRAND_INFO.email}`}
-            className="inline-flex items-center gap-1.5 hover:text-[#FAF8F5] transition-colors"
-          >
-            <Mail className="w-4 h-4 text-[#F5B700]" />
-            <span>{BRAND_INFO.email}</span>
+            <Globe className="w-4 h-4 text-[#FF6B00]" />
+            <span>{BRAND_INFO.websiteLabel}</span>
           </a>
 
           <a
