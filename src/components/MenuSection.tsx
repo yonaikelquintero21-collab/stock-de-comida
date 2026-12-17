@@ -82,17 +82,17 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
       <CircuitVideoBackground
         src="/videos/stock-menu-circuit.mp4"
         sectionRef={sectionRef}
-        canvasWrapperClassName="absolute inset-0"
-        canvasClassName="w-full h-full object-cover object-center brightness-[0.42] contrast-115 saturate-90 select-none"
+        canvasWrapperClassName="absolute inset-y-0 right-0 w-full lg:w-[78%]"
+        canvasClassName="w-full h-full object-contain object-right scale-[0.94] origin-right brightness-[0.34] contrast-115 saturate-90 select-none"
         maskStyle={{
           WebkitMaskImage:
-            'radial-gradient(ellipse 92% 88% at 50% 45%, #000 35%, rgba(0,0,0,0.72) 68%, transparent 98%)',
+            'radial-gradient(ellipse 74% 80% at 64% 48%, #000 26%, rgba(0,0,0,0.58) 56%, transparent 92%)',
           maskImage:
-            'radial-gradient(ellipse 92% 88% at 50% 45%, #000 35%, rgba(0,0,0,0.72) 68%, transparent 98%)',
+            'radial-gradient(ellipse 74% 80% at 64% 48%, #000 26%, rgba(0,0,0,0.58) 56%, transparent 92%)',
         }}
         overlayStyle={{
           background:
-            'linear-gradient(180deg, #0D0D0D 0%, rgba(8,8,8,0.62) 16%, rgba(8,8,8,0.68) 84%, #0D0D0D 100%)',
+            'linear-gradient(90deg, rgba(8,8,8,0.96) 0%, rgba(8,8,8,0.84) 34%, rgba(8,8,8,0.36) 72%, rgba(8,8,8,0.68) 100%), linear-gradient(180deg, #0D0D0D 0%, rgba(8,8,8,0.42) 18%, rgba(8,8,8,0.46) 82%, #0D0D0D 100%), radial-gradient(ellipse at 66% 50%, rgba(8,8,8,0) 35%, rgba(8,8,8,0.75) 100%)',
         }}
       />
 
