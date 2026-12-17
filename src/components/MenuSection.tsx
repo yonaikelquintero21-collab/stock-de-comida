@@ -1,8 +1,9 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Search, Plus, Minus, Flame, Check, ChevronDown, ChevronUp } from 'lucide-react';
 import { MENU_ITEMS, type MenuCategory, type MenuItem } from '../data/menu';
 import { useDeviceTier } from '../lib/useDeviceTier';
+import { CircuitVideoBackground } from './CircuitVideoBackground';
 
 export interface CartEntry {
   item: MenuItem;
@@ -36,6 +37,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
 }) => {
   const { tier, reducedMotion } = useDeviceTier();
   const simpleMode = tier === 'low' || reducedMotion;
+  const sectionRef = useRef<HTMLElement | null>(null);
 
   const [activeCat, setActiveCat] = useState<'Todo' | MenuCategory>('Todo');
   const [query, setQuery] = useState('');
@@ -73,26 +75,26 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
 
   return (
     <section
+      ref={sectionRef}
       id="menu"
-      className="relative scroll-mt-20 py-12 sm:py-20 overflow-hidden border-t border-[#FAF8F5]/12"
+      className="relative scroll-mt-20 py-12 sm:py-20 overflow-hidden border-t border-[#FAF8F5]/12 bg-[#080808]"
     >
-      {/* Atmospheric Cast-Iron Plancha Background */}
-      <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
-        <img
-          src="/images/section-grill-bg.jpg"
-          alt=""
-          loading="lazy"
-          decoding="async"
-          className="w-full h-full object-cover opacity-50"
-        />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              'linear-gradient(180deg, #0D0D0D 0%, rgba(13,13,13,0.78) 14%, rgba(13,13,13,0.82) 86%, #0D0D0D 100%)',
-          }}
-        />
-      </div>
+      <CircuitVideoBackground
+        src="/videos/stock-menu-circuit.mp4"
+        sectionRef={sectionRef}
+        canvasWrapperClassName="absolute inset-0"
+        canvasClassName="w-full h-full object-cover object-center brightness-[0.42] contrast-115 saturate-90 select-none"
+        maskStyle={{
+          WebkitMaskImage:
+            'radial-gradient(ellipse 92% 88% at 50% 45%, #000 35%, rgba(0,0,0,0.72) 68%, transparent 98%)',
+          maskImage:
+            'radial-gradient(ellipse 92% 88% at 50% 45%, #000 35%, rgba(0,0,0,0.72) 68%, transparent 98%)',
+        }}
+        overlayStyle={{
+          background:
+            'linear-gradient(180deg, #0D0D0D 0%, rgba(8,8,8,0.62) 16%, rgba(8,8,8,0.68) 84%, #0D0D0D 100%)',
+        }}
+      />
 
       <div className="relative z-10 px-4 sm:px-8 max-w-7xl mx-auto">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-7 sm:mb-8">
