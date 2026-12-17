@@ -1,9 +1,8 @@
-import React, { useMemo, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
-import { Search, Plus, Minus, Flame, Check, ChevronDown, ChevronUp } from 'lucide-react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Search, Plus, Minus, Flame, Check } from 'lucide-react';
 import { MENU_ITEMS, type MenuCategory, type MenuItem } from '../data/menu';
 import { useDeviceTier } from '../lib/useDeviceTier';
-import { CircuitVideoBackground } from './CircuitVideoBackground';
 
 export interface CartEntry {
   item: MenuItem;
@@ -18,15 +17,19 @@ interface MenuSectionProps {
   onOpenFlyer: (src: string, title: string) => void;
 }
 
-const INITIAL_TODO_COUNT = 6;
-
-const CATEGORIES: Array<'Todo' | MenuCategory> = [
-  'Todo',
+const CATEGORIES: MenuCategory[] = [
   'Hamburguesas',
   'Broaster y Alitas',
   'Salchipapas y Hot Dogs',
   'Combos y Promos',
   'Frappes y Bebidas',
+];
+
+const MENU_BG_IMAGES = [
+  { src: '/images/menu-bg-3.jpg', alt: 'Smash burger doble sobre parrilla oscura' },
+  { src: '/images/menu-bg-2.jpg', alt: 'Combo hamburguesa y papas sobre fondo negro' },
+  { src: '/images/menu-bg-1.jpg', alt: 'Alitas crujientes sobre pizarra oscura' },
+  { src: '/images/menu-bg-4.jpg', alt: 'Hamburguesa gourmet sobre fondo negro' },
 ];
 
 export const MenuSection: React.FC<MenuSectionProps> = ({
@@ -37,18 +40,25 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
 }) => {
   const { tier, reducedMotion } = useDeviceTier();
   const simpleMode = tier === 'low' || reducedMotion;
-  const sectionRef = useRef<HTMLElement | null>(null);
 
-  const [activeCat, setActiveCat] = useState<'Todo' | MenuCategory>('Todo');
+  const [activeCat, setActiveCat] = useState<MenuCategory>('Hamburguesas');
   const [query, setQuery] = useState('');
   const [onlyFavorites, setOnlyFavorites] = useState(false);
   const [selectedVariants, setSelectedVariants] = useState<Record<string, string>>({});
-  const [showAllInTodo, setShowAllInTodo] = useState(false);
+  const [bgIndex, setBgIndex] = useState(0);
+
+  useEffect(() => {
+    if (reducedMotion) return;
+    const timer = window.setInterval(() => {
+      setBgIndex((prev) => (prev + 1) % MENU_BG_IMAGES.length);
+    }, 5500);
+    return () => window.clearInterval(timer);
+  }, [reducedMotion]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return MENU_ITEMS.filter((item) => {
-      if (activeCat !== 'Todo' && item.category !== activeCat) return false;
+      if (!q && item.category !== activeCat) return false;
       if (onlyFavorites && !item.houseFavorite) return false;
       if (q) {
         const hay = `${item.name} ${item.description} ${item.category}`.toLowerCase();
@@ -57,12 +67,6 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
       return true;
     });
   }, [activeCat, query, onlyFavorites]);
-
-  const isTodoDefaultView = activeCat === 'Todo' && query.trim() === '' && !onlyFavorites;
-  const canToggleMore = isTodoDefaultView && filtered.length > INITIAL_TODO_COUNT;
-  const visibleItems =
-    canToggleMore && !showAllInTodo ? filtered.slice(0, INITIAL_TODO_COUNT) : filtered;
-  const remainingCount = filtered.length - INITIAL_TODO_COUNT;
   const getActiveVariant = (item: MenuItem) => {
     if (!item.variants || item.variants.length === 0) return undefined;
     return selectedVariants[item.id] ?? item.variants[0];
@@ -73,28 +77,36 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
     return found ? found.quantity : 0;
   };
 
+  const currentBg = MENU_BG_IMAGES[bgIndex];
+
   return (
     <section
-      ref={sectionRef}
       id="menu"
       className="relative scroll-mt-20 py-12 sm:py-20 overflow-hidden border-t border-[#FAF8F5]/12 bg-[#080808]"
     >
-      <CircuitVideoBackground
-        src="/videos/stock-menu-circuit.mp4"
-        sectionRef={sectionRef}
-        canvasWrapperClassName="absolute inset-y-0 right-0 w-full lg:w-[78%]"
-        canvasClassName="w-full h-full object-contain object-right scale-[0.94] origin-right brightness-[0.34] contrast-115 saturate-90 select-none"
-        maskStyle={{
-          WebkitMaskImage:
-            'radial-gradient(ellipse 74% 80% at 64% 48%, #000 26%, rgba(0,0,0,0.58) 56%, transparent 92%)',
-          maskImage:
-            'radial-gradient(ellipse 74% 80% at 64% 48%, #000 26%, rgba(0,0,0,0.58) 56%, transparent 92%)',
-        }}
-        overlayStyle={{
-          background:
-            'linear-gradient(90deg, rgba(8,8,8,0.96) 0%, rgba(8,8,8,0.84) 34%, rgba(8,8,8,0.36) 72%, rgba(8,8,8,0.68) 100%), linear-gradient(180deg, #0D0D0D 0%, rgba(8,8,8,0.42) 18%, rgba(8,8,8,0.46) 82%, #0D0D0D 100%), radial-gradient(ellipse at 66% 50%, rgba(8,8,8,0) 35%, rgba(8,8,8,0.75) 100%)',
-        }}
-      />
+      {/* Animated Dark Fast-Food Photo Background with Deep Shading */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden bg-[#080808]" aria-hidden="true">
+        <AnimatePresence mode="sync">
+          <motion.img
+            key={currentBg.src}
+            src={currentBg.src}
+            alt=""
+            decoding="async"
+            initial={reducedMotion ? false : { opacity: 0, scale: 1.06 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: simpleMode ? 0.6 : 1.4, ease: [0.16, 1, 0.3, 1] }}
+            className="absolute inset-0 w-full h-full object-cover object-center brightness-[0.38] contrast-110 saturate-95"
+          />
+        </AnimatePresence>
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(90deg, rgba(8,8,8,0.92) 0%, rgba(8,8,8,0.74) 48%, rgba(8,8,8,0.58) 100%), linear-gradient(180deg, #0D0D0D 0%, rgba(8,8,8,0.38) 16%, rgba(8,8,8,0.42) 84%, #0D0D0D 100%), radial-gradient(ellipse at 65% 45%, rgba(8,8,8,0) 28%, rgba(8,8,8,0.78) 100%)',
+          }}
+        />
+      </div>
 
       <div className="relative z-10 px-4 sm:px-8 max-w-7xl mx-auto">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-7 sm:mb-8">
@@ -185,19 +197,18 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
             <button
               type="button"
               onClick={() => {
-                setActiveCat('Todo');
+                setActiveCat('Hamburguesas');
                 setQuery('');
                 setOnlyFavorites(false);
               }}
               className="mt-4 px-4 py-2 rounded-lg bg-[#151515] border border-[#FAF8F5]/20 text-sm font-semibold text-[#FAF8F5] hover:border-[#FF6B00] cursor-pointer"
             >
-              Mostrar todo el menú
+              Ver hamburguesas
             </button>
           </div>
         ) : (
-          <>
-            <div className="divide-y divide-[#FAF8F5]/12">
-              {visibleItems.map((item, idx) => {
+          <div className="divide-y divide-[#FAF8F5]/12">
+            {filtered.map((item, idx) => {
               const activeVariant = getActiveVariant(item);
               const qty = getQtyInCart(item, activeVariant);
 
@@ -332,29 +343,6 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
               );
             })}
           </div>
-
-          {canToggleMore && (
-            <div className="pt-8 flex justify-center">
-              <button
-                type="button"
-                onClick={() => setShowAllInTodo((prev) => !prev)}
-                className="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl border border-[#FF6B00]/55 bg-[#19120C] hover:bg-[#FF6B00] hover:text-[#0D0D0D] text-[#FAF8F5] font-bold text-sm transition-all cursor-pointer shadow-[0_10px_28px_rgba(0,0,0,0.45)]"
-              >
-                {showAllInTodo ? (
-                  <>
-                    <ChevronUp className="w-4 h-4" />
-                    <span>Ver menos platos</span>
-                  </>
-                ) : (
-                  <>
-                    <ChevronDown className="w-4 h-4" />
-                    <span>Ver más platos ({remainingCount} más)</span>
-                  </>
-                )}
-              </button>
-            </div>
-          )}
-          </>
         )}
       </div>
     </section>
