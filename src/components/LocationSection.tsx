@@ -11,41 +11,106 @@ export const LocationSection: React.FC = () => {
   const { tier, reducedMotion } = useDeviceTier();
   const isLow = tier === 'low' || reducedMotion;
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const sectionRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
-    const el = videoRef.current;
-    if (!el) return;
-    el.play().catch(() => {});
+    const video = videoRef.current;
+    const canvas = canvasRef.current;
+    if (!video || !canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let rafId = 0;
+    let isVisible = true;
+
+    const renderFrame = () => {
+      if (isVisible && video.readyState >= 2) {
+        if (canvas.width !== video.videoWidth || canvas.height !== video.videoHeight) {
+          canvas.width = video.videoWidth || 1280;
+          canvas.height = video.videoHeight || 720;
+        }
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+      }
+      rafId = requestAnimationFrame(renderFrame);
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+        if (isVisible) {
+          video.play().catch(() => {});
+        }
+      },
+      { threshold: 0.05 }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    video.play().catch(() => {});
+    rafId = requestAnimationFrame(renderFrame);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      observer.disconnect();
+    };
   }, []);
 
   return (
     <section
+      ref={sectionRef}
       id="ubicacion"
-      className="relative scroll-mt-20 py-12 sm:py-20 overflow-hidden border-t border-[#FAF8F5]/12 bg-[#050505]"
+      className="relative scroll-mt-20 py-12 sm:py-20 overflow-hidden border-t border-[#FAF8F5]/12 bg-[#080808]"
     >
-      {/* Pure Black / Night-Themed Continuous Circuit Video Background */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden bg-[#050505]" aria-hidden="true">
-        <video
-          ref={videoRef}
-          src="/videos/stock-circuit.mp4"
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="auto"
-          disablePictureInPicture
-          onEnded={(e) => {
-            e.currentTarget.currentTime = 0;
-            void e.currentTarget.play();
+      {/* Hidden source video (0x0 so browser/extension video overlay buttons never appear) */}
+      <video
+        ref={videoRef}
+        src="/videos/stock-circuit.mp4"
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="auto"
+        disablePictureInPicture
+        disableRemotePlayback
+        tabIndex={-1}
+        aria-hidden="true"
+        onEnded={(e) => {
+          e.currentTarget.currentTime = 0;
+          void e.currentTarget.play();
+        }}
+        className="sr-only w-0 h-0 opacity-0 pointer-events-none"
+      />
+
+      {/* Right-aligned, feathered nocturnal video canvas (no hard edges or lines) */}
+      <div
+        className="absolute inset-0 pointer-events-none overflow-hidden bg-[#080808]"
+        aria-hidden="true"
+      >
+        <div
+          className="absolute inset-y-0 right-0 w-full lg:w-[82%]"
+          style={{
+            WebkitMaskImage:
+              'radial-gradient(ellipse 78% 82% at 62% 50%, #000 32%, rgba(0,0,0,0.65) 58%, transparent 94%)',
+            maskImage:
+              'radial-gradient(ellipse 78% 82% at 62% 50%, #000 32%, rgba(0,0,0,0.65) 58%, transparent 94%)',
           }}
-          className="w-full h-full object-contain object-center brightness-[0.55] contrast-115 saturate-90 select-none"
-        />
-        {/* Deep obsidian night shading & edge-fade vignette */}
+        >
+          <canvas
+            ref={canvasRef}
+            className="w-full h-full object-contain object-right brightness-[0.6] contrast-115 saturate-90 select-none"
+          />
+        </div>
+
+        {/* Seamless dark night shading blending smoothly with the page */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(90deg, rgba(5,5,5,0.95) 0%, rgba(5,5,5,0.78) 46%, rgba(5,5,5,0.42) 100%), linear-gradient(180deg, #0D0D0D 0%, rgba(5,5,5,0.32) 18%, rgba(5,5,5,0.35) 82%, #0D0D0D 100%), radial-gradient(ellipse at center, rgba(5,5,5,0) 42%, rgba(5,5,5,0.88) 100%)',
+              'linear-gradient(90deg, rgba(8,8,8,0.96) 0%, rgba(8,8,8,0.82) 38%, rgba(8,8,8,0.28) 72%, rgba(8,8,8,0.45) 100%), linear-gradient(180deg, #0D0D0D 0%, rgba(8,8,8,0.12) 18%, rgba(8,8,8,0.15) 82%, #0D0D0D 100%)',
           }}
         />
       </div>
