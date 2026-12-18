@@ -1,8 +1,9 @@
 import React from 'react';
 import { Flame } from 'lucide-react';
 import { useDeviceTier } from '../lib/useDeviceTier';
+import { useI18n } from '../lib/i18n';
 
-const ITEMS = [
+const ITEMS_ES = [
   'STOCK. · PÁGINAS WEB & FLYERS',
   'SOY-STOCK.COM · DEMO FAST FOOD',
   'BROASTER · HAMBURGUESAS · SALCHIPAPAS',
@@ -12,8 +13,20 @@ const ITEMS = [
   'DISEÑO WEB PARA TU RESTAURANTE',
 ];
 
+const ITEMS_EN = [
+  'STOCK. · WEBSITES & FLYERS',
+  'SOY-STOCK.COM · FAST FOOD DEMO',
+  'BROASTER · BURGERS · LOADED FRIES',
+  'MIXED WINGS WITH TACACHO',
+  'CUSTOM SURPRISE GIFT BOXES',
+  'DIRECT WHATSAPP ORDERING',
+  'WEB DESIGN FOR YOUR RESTAURANT',
+];
+
 export const MarqueeStrip: React.FC = () => {
   const { reducedMotion } = useDeviceTier();
+  const { lang } = useI18n();
+  const ITEMS = lang === 'en' ? ITEMS_EN : ITEMS_ES;
 
   if (reducedMotion) {
     return (

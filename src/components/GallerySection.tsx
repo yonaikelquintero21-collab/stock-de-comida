@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Globe, Plus, Maximize2 } from 'lucide-react';
 import { BRAND_INFO, GALLERY_POSTS, MENU_ITEMS, type GalleryPost, type MenuItem } from '../data/menu';
 import { useDeviceTier } from '../lib/useDeviceTier';
+import { GALLERY_POST_EN, useI18n } from '../lib/i18n';
 
 interface GallerySectionProps {
   onAddToCart: (item: MenuItem) => void;
@@ -13,6 +14,8 @@ const EASE_OUT: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 export const GallerySection: React.FC<GallerySectionProps> = ({ onAddToCart, onOpenPost }) => {
   const { tier, reducedMotion } = useDeviceTier();
+  const { lang } = useI18n();
+  const isEn = lang === 'en';
   const isLow = tier === 'low' || reducedMotion;
 
   return (
@@ -23,10 +26,20 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ onAddToCart, onO
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-10">
         <div>
           <h2 className="font-display font-extrabold uppercase text-4xl sm:text-5xl text-[#FAF8F5] tracking-tight">
-            Platos y <span className="text-[#FF6B00]">Especialidades</span>
+            {isEn ? (
+              <>
+                Dishes &amp; <span className="text-[#FF6B00]">Specialties</span>
+              </>
+            ) : (
+              <>
+                Platos y <span className="text-[#FF6B00]">Especialidades</span>
+              </>
+            )}
           </h2>
           <p className="mt-2 text-[#C8C0B4] max-w-2xl text-sm sm:text-base">
-            Alitas mixtas con tacacho, hamburguesas cargadas, broaster, hot dogs y combos disponibles en {BRAND_INFO.title}.
+            {isEn
+              ? `Mixed wings with tacacho, loaded burgers, broaster, hot dogs and combos available at ${BRAND_INFO.title}.`
+              : `Alitas mixtas con tacacho, hamburguesas cargadas, broaster, hot dogs y combos disponibles en ${BRAND_INFO.title}.`}
           </p>
         </div>
 
@@ -37,7 +50,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ onAddToCart, onO
           className="self-start md:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-[#FAF8F5]/20 bg-[#151515] hover:border-[#FF6B00] text-sm font-semibold text-[#FAF8F5] transition-colors"
         >
           <Globe className="w-4 h-4 text-[#FF6B00]" />
-          <span>Ver Portafolio STOCK.</span>
+          <span>{isEn ? 'Visit STOCK. Portfolio' : 'Ver Portafolio STOCK.'}</span>
         </a>
       </div>
 
@@ -48,6 +61,10 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ onAddToCart, onO
             ? MENU_ITEMS.find((m) => m.id === post.linkedMenuItemId)
             : undefined;
           const isFeatured = idx === 0 || idx === 5;
+          const enPost = isEn ? GALLERY_POST_EN[post.id] : undefined;
+          const title = enPost?.title ?? post.title;
+          const caption = enPost?.caption ?? post.caption;
+          const categoryLabel = enPost?.categoryLabel ?? post.categoryLabel;
 
           return (
             <motion.article
@@ -73,7 +90,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ onAddToCart, onO
               >
                 <img
                   src={post.image}
-                  alt={post.title}
+                  alt={title}
                   loading="lazy"
                   decoding="async"
                   className={`w-full h-full object-cover ${
@@ -89,7 +106,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ onAddToCart, onO
                 />
                 <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
                   <span className="px-2.5 py-1 rounded bg-[#0D0D0D]/85 text-[#F5B700] text-xs font-semibold">
-                    {post.categoryLabel}
+                    {categoryLabel}
                   </span>
                   <span className="p-1.5 rounded bg-[#0D0D0D]/75 text-[#FAF8F5] opacity-0 group-hover:opacity-100 transition-opacity">
                     <Maximize2 className="w-3.5 h-3.5" />
@@ -98,16 +115,18 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ onAddToCart, onO
 
                 <div className="absolute bottom-3 left-4 right-4">
                   <h3 className="font-display font-bold uppercase text-xl sm:text-2xl text-[#FAF8F5] leading-tight">
-                    {post.title}
+                    {title}
                   </h3>
-                  <p className="text-xs text-[#C8C0B4] mt-1 line-clamp-2">{post.caption}</p>
+                  <p className="text-xs text-[#C8C0B4] mt-1 line-clamp-2">{caption}</p>
                 </div>
               </button>
 
               {linkedItem && (
                 <div className="px-4 py-3 flex items-center justify-between gap-3 bg-[#151515] border-t border-[#FAF8F5]/10">
                   <span className="text-xs text-[#C8C0B4] font-medium">
-                    {linkedItem.priceLabel}
+                    {isEn && linkedItem.priceLabel === 'Consultar'
+                      ? 'Ask Price'
+                      : linkedItem.priceLabel}
                   </span>
                   <button
                     type="button"
@@ -115,7 +134,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ onAddToCart, onO
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#1E1A17] hover:bg-[#FF6B00] active:scale-95 text-[#FAF8F5] hover:text-[#0D0D0D] border border-[#FF6B00]/40 text-xs font-bold transition-all cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5" />
-                    <span>Pedir</span>
+                    <span>{isEn ? 'Order' : 'Pedir'}</span>
                   </button>
                 </div>
               )}

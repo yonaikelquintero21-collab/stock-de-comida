@@ -12,6 +12,7 @@ import { OrderDrawer } from './components/OrderDrawer';
 import { Footer } from './components/Footer';
 import { BRAND_INFO, MENU_ITEMS, type GalleryPost, type MenuItem } from './data/menu';
 import { useDeviceTier } from './lib/useDeviceTier';
+import { GALLERY_POST_EN, MENU_ITEM_EN, useI18n } from './lib/i18n';
 
 interface FlyerModalState {
   src: string;
@@ -20,6 +21,8 @@ interface FlyerModalState {
 
 export function App() {
   const { tier, reducedMotion } = useDeviceTier();
+  const { lang } = useI18n();
+  const isEn = lang === 'en';
   const [cart, setCart] = useState<CartEntry[]>([]);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [paymentMethod, setPaymentMethod] = useState<'Pago Móvil' | 'Efectivo' | 'Transferencia'>(
@@ -79,8 +82,9 @@ export function App() {
       }
       return [...prev, { item, variant, quantity: 1 }];
     });
-    const label = variant ? `${item.name} (${variant})` : item.name;
-    showToast(`Agregado: ${label}`);
+    const baseName = isEn ? MENU_ITEM_EN[item.id]?.name ?? item.name : item.name;
+    const label = variant ? `${baseName} (${variant})` : baseName;
+    showToast(`${isEn ? 'Added' : 'Agregado'}: ${label}`);
   };
 
   const handleSelectFeaturedItem = (item: MenuItem) => {
@@ -161,7 +165,7 @@ export function App() {
               href={BRAND_INFO.whatsappDirectUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Escribir por WhatsApp a STOCK."
+              aria-label={isEn ? 'Message STOCK. on WhatsApp' : 'Escribir por WhatsApp a STOCK.'}
               initial={reducedMotion ? false : { opacity: 0, y: 12, scale: 0.94 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 12, scale: 0.94 }}
@@ -185,8 +189,8 @@ export function App() {
               key="scroll-top"
               type="button"
               onClick={scrollToTop}
-              aria-label="Volver arriba"
-              title="Volver arriba"
+              aria-label={isEn ? 'Back to top' : 'Volver arriba'}
+              title={isEn ? 'Back to top' : 'Volver arriba'}
               initial={reducedMotion ? false : { opacity: 0, scale: 0.85 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.85 }}
@@ -212,10 +216,10 @@ export function App() {
             >
               <span className="inline-flex items-center gap-2">
                 <ShoppingBag className="w-4 h-4" />
-                <span>Ver Tu Pedido</span>
+                <span>{isEn ? 'View Your Order' : 'Ver Tu Pedido'}</span>
               </span>
               <span className="tabular-nums px-2 py-0.5 rounded bg-[#0D0D0D] text-[#FAF8F5] text-xs">
-                {cartCount} {cartCount === 1 ? 'ítem' : 'ítems'}
+                {cartCount} {isEn ? (cartCount === 1 ? 'item' : 'items') : cartCount === 1 ? 'ítem' : 'ítems'}
               </span>
             </button>
           </div>
@@ -296,16 +300,18 @@ export function App() {
               <div className="px-5 py-3.5 border-b border-[#FAF8F5]/12 flex items-center justify-between">
                 <div>
                   <p className="font-display font-bold uppercase text-2xl text-[#FAF8F5]">
-                    {postModal.title}
+                    {isEn ? GALLERY_POST_EN[postModal.id]?.title ?? postModal.title : postModal.title}
                   </p>
                   <p className="text-xs text-[#F5B700] font-medium">
-                    {postModal.categoryLabel} · {postModal.date}
+                    {isEn
+                      ? `${GALLERY_POST_EN[postModal.id]?.categoryLabel ?? postModal.categoryLabel} · ${GALLERY_POST_EN[postModal.id]?.date ?? postModal.date}`
+                      : `${postModal.categoryLabel} · ${postModal.date}`}
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setPostModal(null)}
-                  aria-label="Cerrar publicación"
+                  aria-label={isEn ? 'Close post' : 'Cerrar publicación'}
                   className="p-1.5 rounded-lg hover:bg-[#1E1A17] text-[#C8C0B4] hover:text-[#FAF8F5] cursor-pointer"
                 >
                   <X className="w-5 h-5" />
@@ -314,12 +320,14 @@ export function App() {
               <div className="bg-[#0D0D0D] max-h-[60vh] overflow-hidden flex items-center justify-center">
                 <img
                   src={postModal.image}
-                  alt={postModal.title}
+                  alt={isEn ? GALLERY_POST_EN[postModal.id]?.title ?? postModal.title : postModal.title}
                   className="max-h-[58vh] w-auto object-contain"
                 />
               </div>
               <div className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <p className="text-sm text-[#C8C0B4] leading-relaxed">{postModal.caption}</p>
+                <p className="text-sm text-[#C8C0B4] leading-relaxed">
+                  {isEn ? GALLERY_POST_EN[postModal.id]?.caption ?? postModal.caption : postModal.caption}
+                </p>
                 {postModal.linkedMenuItemId && (
                   <button
                     type="button"
@@ -331,7 +339,7 @@ export function App() {
                     className="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#FF6B00] hover:bg-[#E05600] text-[#0D0D0D] font-bold text-sm cursor-pointer"
                   >
                     <Plus className="w-4 h-4" />
-                    <span>Agregar al Pedido</span>
+                    <span>{isEn ? 'Add to Order' : 'Agregar al Pedido'}</span>
                   </button>
                 )}
               </div>

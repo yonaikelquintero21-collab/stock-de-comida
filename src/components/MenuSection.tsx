@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Search, Plus, Minus, Flame, Check } from 'lucide-react';
 import { MENU_ITEMS, type MenuCategory, type MenuItem } from '../data/menu';
 import { useDeviceTier } from '../lib/useDeviceTier';
+import { CATEGORY_LABELS, MENU_ITEM_EN, useI18n } from '../lib/i18n';
 
 export interface CartEntry {
   item: MenuItem;
@@ -39,6 +40,8 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
   onOpenFlyer,
 }) => {
   const { tier, reducedMotion } = useDeviceTier();
+  const { lang } = useI18n();
+  const isEn = lang === 'en';
   const simpleMode = tier === 'low' || reducedMotion;
 
   const [activeCat, setActiveCat] = useState<MenuCategory>('Hamburguesas');
@@ -112,10 +115,20 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-7 sm:mb-8">
           <div>
             <h2 className="font-display font-extrabold uppercase text-4xl sm:text-5xl text-[#FAF8F5] tracking-tight">
-              Carta <span className="text-[#FF6B00]">STOCK.</span>
+              {isEn ? (
+                <>
+                  STOCK. <span className="text-[#FF6B00]">Menu</span>
+                </>
+              ) : (
+                <>
+                  Carta <span className="text-[#FF6B00]">STOCK.</span>
+                </>
+              )}
             </h2>
             <p className="mt-2 text-[#C8C0B4] max-w-2xl text-sm sm:text-base">
-              Arma tu pedido con broaster, hamburguesas, salchipapas, alitas mixtas, frappes o cajitas sorpresas y envíalo directo a nuestro WhatsApp.
+              {isEn
+                ? 'Build your order with broaster, burgers, loaded fries, mixed wings, frappes or surprise gift boxes and send it directly to WhatsApp.'
+                : 'Arma tu pedido con broaster, hamburguesas, salchipapas, alitas mixtas, frappes o cajitas sorpresas y envíalo directo a nuestro WhatsApp.'}
             </p>
           </div>
         </div>
@@ -151,7 +164,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
                       className="absolute inset-0 rounded-lg bg-[#FF6B00]"
                     />
                   )}
-                  <span className="relative z-10">{cat}</span>
+                  <span className="relative z-10">{CATEGORY_LABELS[cat][lang]}</span>
                 </button>
               );
             })}
@@ -166,8 +179,12 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Buscar broaster, burger, alitas, salchipapas..."
-                aria-label="Buscar en el menú"
+                placeholder={
+                  isEn
+                    ? 'Search broaster, burger, wings, loaded fries...'
+                    : 'Buscar broaster, burger, alitas, salchipapas...'
+                }
+                aria-label={isEn ? 'Search menu' : 'Buscar en el menú'}
                 className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-[#151515]/90 border border-[#FAF8F5]/16 text-sm text-[#FAF8F5] placeholder:text-[#9A9186] focus:border-[#FF6B00] focus:outline-none"
               />
             </div>
@@ -183,7 +200,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
               }`}
             >
               {onlyFavorites ? <Check className="w-4 h-4" /> : <Flame className="w-4 h-4" />}
-              <span>Solo Favoritos de la Casa</span>
+              <span>{isEn ? 'House Favorites Only' : 'Solo Favoritos de la Casa'}</span>
             </button>
           </div>
         </div>
@@ -192,7 +209,9 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
         {filtered.length === 0 ? (
           <div className="py-12 text-center">
             <p className="text-[#C8C0B4] text-base">
-              No encontramos platos con ese filtro. Prueba limpiando la búsqueda.
+              {isEn
+                ? 'No dishes matched your filter. Try clearing the search.'
+                : 'No encontramos platos con ese filtro. Prueba limpiando la búsqueda.'}
             </p>
             <button
               type="button"
@@ -203,7 +222,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
               }}
               className="mt-4 px-4 py-2 rounded-lg bg-[#151515] border border-[#FAF8F5]/20 text-sm font-semibold text-[#FAF8F5] hover:border-[#FF6B00] cursor-pointer"
             >
-              Ver hamburguesas
+              {isEn ? 'Show burgers' : 'Ver hamburguesas'}
             </button>
           </div>
         ) : (
@@ -211,6 +230,12 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
             {filtered.map((item, idx) => {
               const activeVariant = getActiveVariant(item);
               const qty = getQtyInCart(item, activeVariant);
+              const enData = isEn ? MENU_ITEM_EN[item.id] : undefined;
+              const displayName = enData?.name ?? item.name;
+              const displayDesc = enData?.description ?? item.description;
+              const displayTag = enData?.tag ?? item.tag;
+              const displayPrice =
+                isEn && item.priceLabel === 'Consultar' ? 'Ask Price' : item.priceLabel;
 
               return (
                 <motion.div
@@ -229,12 +254,12 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
                     {item.image && (
                       <button
                         type="button"
-                        onClick={() => onOpenFlyer(item.image!, item.name)}
+                        onClick={() => onOpenFlyer(item.image!, displayName)}
                         className="w-20 h-20 sm:w-24 sm:h-24 rounded-xl overflow-hidden shrink-0 border border-[#FAF8F5]/16 cursor-zoom-in group bg-[#0D0D0D]"
                       >
                         <img
                           src={item.image}
-                          alt={item.name}
+                          alt={displayName}
                           loading="lazy"
                           decoding="async"
                           className={`w-full h-full object-cover ${
@@ -247,28 +272,29 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
                         <h3 className="font-display font-bold uppercase text-xl sm:text-2xl text-[#FAF8F5] leading-tight">
-                          {item.name}
+                          {displayName}
                         </h3>
-                        {item.tag && (
+                        {displayTag && (
                           <span className="px-2 py-0.5 rounded bg-[#FF6B00]/18 text-[#FF8C38] text-xs font-semibold">
-                            {item.tag}
+                            {displayTag}
                           </span>
                         )}
                         {item.houseFavorite && (
                           <span className="px-2 py-0.5 rounded bg-[#F5B700]/18 text-[#F5B700] text-xs font-semibold">
-                            Recomendado
+                            {isEn ? 'Recommended' : 'Recomendado'}
                           </span>
                         )}
                       </div>
 
                       <p className="mt-1 text-sm text-[#C8C0B4] max-w-2xl leading-relaxed">
-                        {item.description}
+                        {displayDesc}
                       </p>
 
                       {item.variants && item.variants.length > 0 && (
                         <div className="mt-3 flex flex-wrap items-center gap-2">
                           {item.variants.map((variant) => {
                             const isSelected = activeVariant === variant;
+                            const variantLabel = enData?.variants?.[variant] ?? variant;
                             return (
                               <button
                                 key={variant}
@@ -282,7 +308,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
                                     : 'bg-[#151515] text-[#C8C0B4] border border-[#FAF8F5]/14 hover:text-[#FAF8F5]'
                                 }`}
                               >
-                                {variant}
+                                {variantLabel}
                               </button>
                             );
                           })}
@@ -299,10 +325,10 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
                           item.numericPrice !== null ? 'text-[#F5B700]' : 'text-[#FAF8F5]'
                         }`}
                       >
-                        {item.priceLabel}
+                        {displayPrice}
                       </span>
                       <p className="text-[11px] text-[#9A9186] uppercase tracking-wide">
-                        {item.category}
+                        {CATEGORY_LABELS[item.category][lang]}
                       </p>
                     </div>
 
@@ -313,7 +339,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
                         className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#FF6B00] hover:bg-[#E05600] active:scale-95 text-[#0D0D0D] font-bold text-sm transition-all cursor-pointer"
                       >
                         <Plus className="w-4 h-4" />
-                        <span>Agregar</span>
+                        <span>{isEn ? 'Add' : 'Agregar'}</span>
                       </button>
                     ) : (
                       <div className="inline-flex items-center gap-1 rounded-lg bg-[#1E1A17] border border-[#FF6B00]/50 p-1">

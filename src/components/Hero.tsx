@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { ArrowDown, MapPin, Clock, Truck, Plus, Gift } from 'lucide-react';
 import { BRAND_INFO } from '../data/menu';
 import { useDeviceTier } from '../lib/useDeviceTier';
+import { useI18n } from '../lib/i18n';
 
 interface HeroProps {
   onQuickAddClassic: () => void;
@@ -12,14 +13,23 @@ const EASE_OUT: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 export const Hero: React.FC<HeroProps> = ({ onQuickAddClassic }) => {
   const { tier, reducedMotion } = useDeviceTier();
+  const { lang } = useI18n();
   const isLow = tier === 'low';
 
-  const facts = [
-    { icon: MapPin, text: BRAND_INFO.locationShort, gold: false },
-    { icon: Truck, text: 'Pedidos directos a tu WhatsApp', gold: false },
-    { icon: Gift, text: 'Combos, Promos & Cajitas Sorpresas', gold: true },
-    { icon: Clock, text: `Horario demo: ${BRAND_INFO.hoursPrimary}`, gold: false },
-  ];
+  const facts =
+    lang === 'en'
+      ? [
+          { icon: MapPin, text: 'Business Web Demo · soy-stock.com', gold: false },
+          { icon: Truck, text: 'Direct orders to your WhatsApp', gold: false },
+          { icon: Gift, text: 'Combos, Promos & Surprise Boxes', gold: true },
+          { icon: Clock, text: `Demo hours: ${BRAND_INFO.hoursPrimary}`, gold: false },
+        ]
+      : [
+          { icon: MapPin, text: BRAND_INFO.locationShort, gold: false },
+          { icon: Truck, text: 'Pedidos directos a tu WhatsApp', gold: false },
+          { icon: Gift, text: 'Combos, Promos & Cajitas Sorpresas', gold: true },
+          { icon: Clock, text: `Horario demo: ${BRAND_INFO.hoursPrimary}`, gold: false },
+        ];
 
   return (
     <section
@@ -91,12 +101,28 @@ export const Hero: React.FC<HeroProps> = ({ onQuickAddClassic }) => {
               transition={{ duration: isLow ? 0.35 : 0.55, delay: 0.22, ease: EASE_OUT }}
               className="max-w-xl text-base sm:text-xl text-[#EAE4DC] leading-relaxed font-normal"
             >
-              Página web profesional para{' '}
-              <strong className="font-semibold text-[#FAF8F5]">
-                hamburgueserías, fast food y restaurantes
-              </strong>
-              . Broaster, hamburguesas, salchipapas, alitas mixtas, frappes y{' '}
-              <span className="text-[#F5B700] font-semibold">pedidos al instante por WhatsApp</span>.
+              {lang === 'en' ? (
+                <>
+                  Professional website for{' '}
+                  <strong className="font-semibold text-[#FAF8F5]">
+                    burger joints, fast food &amp; restaurants
+                  </strong>
+                  . Broaster, burgers, loaded fries, mixed wings, frappes &amp;{' '}
+                  <span className="text-[#F5B700] font-semibold">instant WhatsApp ordering</span>.
+                </>
+              ) : (
+                <>
+                  Página web profesional para{' '}
+                  <strong className="font-semibold text-[#FAF8F5]">
+                    hamburgueserías, fast food y restaurantes
+                  </strong>
+                  . Broaster, hamburguesas, salchipapas, alitas mixtas, frappes y{' '}
+                  <span className="text-[#F5B700] font-semibold">
+                    pedidos al instante por WhatsApp
+                  </span>
+                  .
+                </>
+              )}
             </motion.p>
 
             <motion.div
@@ -109,7 +135,7 @@ export const Hero: React.FC<HeroProps> = ({ onQuickAddClassic }) => {
                 href="#menu"
                 className="inline-flex items-center gap-2.5 px-5 sm:px-6 py-3.5 rounded-lg bg-[#FF6B00] hover:bg-[#E05600] active:scale-[0.98] text-[#0D0D0D] font-bold text-sm sm:text-base transition-all"
               >
-                <span>Ver Menú y Armar Pedido</span>
+                <span>{lang === 'en' ? 'View Menu & Build Order' : 'Ver Menú y Armar Pedido'}</span>
                 <ArrowDown className="w-4 h-4" />
               </a>
 
@@ -119,7 +145,7 @@ export const Hero: React.FC<HeroProps> = ({ onQuickAddClassic }) => {
                 className="inline-flex items-center gap-2 px-4 py-3.5 rounded-lg border border-[#F5B700]/45 bg-[#151515]/90 hover:bg-[#F5B700] hover:text-[#0D0D0D] active:scale-[0.98] text-[#F5B700] font-semibold text-sm transition-all cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
-                <span>Hamburguesa Clásica</span>
+                <span>{lang === 'en' ? 'Classic Burger' : 'Hamburguesa Clásica'}</span>
               </button>
             </motion.div>
           </div>
@@ -143,13 +169,13 @@ export const Hero: React.FC<HeroProps> = ({ onQuickAddClassic }) => {
               />
               <div>
                 <p className="text-xs font-bold uppercase tracking-wider text-[#F5B700]">
-                  Especialidad de la Casa
+                  {lang === 'en' ? 'House Specialty' : 'Especialidad de la Casa'}
                 </p>
                 <p className="font-display font-bold uppercase text-xl text-[#FAF8F5] group-hover:text-[#FF6B00] transition-colors leading-tight">
-                  Alitas Mixtas con Tacacho
+                  {lang === 'en' ? 'Mixed Wings with Tacacho' : 'Alitas Mixtas con Tacacho'}
                 </p>
                 <p className="text-xs text-[#C8C0B4] mt-0.5">
-                  Demo interactiva · {BRAND_INFO.websiteLabel}
+                  {lang === 'en' ? 'Interactive demo' : 'Demo interactiva'} · {BRAND_INFO.websiteLabel}
                 </p>
               </div>
             </a>

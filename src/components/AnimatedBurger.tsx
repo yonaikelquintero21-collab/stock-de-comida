@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Layers } from 'lucide-react';
 import type { DeviceTier } from '../lib/useDeviceTier';
+import { useI18n } from '../lib/i18n';
 
 interface AnimatedBurgerProps {
   tier: DeviceTier;
@@ -56,6 +57,7 @@ const LAYERS = [
 export const AnimatedBurger: React.FC<AnimatedBurgerProps> = ({ tier, reducedMotion }) => {
   const [pinned, setPinned] = useState(false);
   const [hovered, setHovered] = useState(false);
+  const { lang } = useI18n();
   const expanded = pinned || hovered;
   const allowIdle = !reducedMotion;
   const idleDuration = tier === 'low' ? 4.4 : 3.4;
@@ -165,8 +167,12 @@ export const AnimatedBurger: React.FC<AnimatedBurgerProps> = ({ tier, reducedMot
         <Layers className="w-3.5 h-3.5" />
         <span>
           {expanded
-            ? 'Capas reales abiertas · Toca para armar'
-            : 'Toca o pasa el cursor para ver las capas reales'}
+            ? lang === 'en'
+              ? 'Real layers open · Tap to stack'
+              : 'Capas reales abiertas · Toca para armar'
+            : lang === 'en'
+              ? 'Tap or hover to view real layers'
+              : 'Toca o pasa el cursor para ver las capas reales'}
         </span>
       </div>
     </div>

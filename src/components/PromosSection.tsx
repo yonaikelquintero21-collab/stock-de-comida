@@ -5,6 +5,7 @@ import { FEATURED_NINE_ITEMS, MENU_ITEMS, type MenuItem } from '../data/menu';
 import type { CartEntry } from './MenuSection';
 import { AnimatedBurger } from './AnimatedBurger';
 import { useDeviceTier } from '../lib/useDeviceTier';
+import { FEATURED_NINE_EN, useI18n } from '../lib/i18n';
 
 interface PromosSectionProps {
   cart: CartEntry[];
@@ -24,7 +25,9 @@ export const PromosSection: React.FC<PromosSectionProps> = ({
   onOpenCart,
 }) => {
   const { tier, reducedMotion } = useDeviceTier();
+  const { lang } = useI18n();
   const isLow = tier === 'low' || reducedMotion;
+  const isEn = lang === 'en';
 
   const alitasTacacho = MENU_ITEMS.find((m) => m.id === 'promo-alitas-tacacho')!;
   const comboPana = MENU_ITEMS.find((m) => m.id === 'combo-pana')!;
@@ -40,17 +43,27 @@ export const PromosSection: React.FC<PromosSectionProps> = ({
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-10">
         <div>
           <h2 className="font-display font-extrabold uppercase text-4xl sm:text-5xl text-[#FAF8F5] tracking-tight">
-            Combos de la Casa y <span className="text-[#FF6B00]">Especialidades</span>
+            {isEn ? (
+              <>
+                House Combos &amp; <span className="text-[#FF6B00]">Specialties</span>
+              </>
+            ) : (
+              <>
+                Combos de la Casa y <span className="text-[#FF6B00]">Especialidades</span>
+              </>
+            )}
           </h2>
           <p className="mt-2 text-[#C8C0B4] max-w-2xl text-sm sm:text-base">
-            Especialidades de la carta demo: alitas mixtas con tacacho, combos para compartir y cajitas sorpresas por encargo.
+            {isEn
+              ? 'Demo menu favorites: mixed wings with tacacho, shareable combos, and custom surprise gift boxes.'
+              : 'Especialidades de la carta demo: alitas mixtas con tacacho, combos para compartir y cajitas sorpresas por encargo.'}
           </p>
         </div>
         <a
           href="#menu"
           className="inline-flex items-center gap-2 text-sm font-semibold text-[#F5B700] hover:text-[#FAF8F5] transition-colors"
         >
-          <span>Ir al menú completo</span>
+          <span>{isEn ? 'Go to full menu' : 'Ir al menú completo'}</span>
           <ExternalLink className="w-4 h-4" />
         </a>
       </div>
@@ -86,21 +99,21 @@ export const PromosSection: React.FC<PromosSectionProps> = ({
                 <div className="flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#FF6B00]">
                     <Flame className="w-4 h-4" />
-                    Especialidad de la Casa
+                    {isEn ? 'House Specialty' : 'Especialidad de la Casa'}
                   </span>
                   <span className="text-xs font-bold uppercase tracking-wide text-[#F5B700]">
-                    Consultar
+                    {isEn ? 'Ask Price' : 'Consultar'}
                   </span>
                 </div>
 
                 <h3 className="mt-2.5 font-display font-bold uppercase text-2xl sm:text-3xl text-[#FAF8F5]">
-                  Alitas Mixtas con Tacacho
+                  {isEn ? 'Mixed Wings with Tacacho' : 'Alitas Mixtas con Tacacho'}
                 </h3>
 
                 <ul className="mt-3.5 space-y-1.5 text-sm text-[#C8C0B4]">
-                  <li>• Alitas crujientes, BBQ o acevichadas</li>
-                  <li>• Tacacho dorado recién preparado</li>
-                  <li>• Ensalada fresca y salsas de la casa</li>
+                  <li>• {isEn ? 'Crispy, BBQ, or Acevichada glazed wings' : 'Alitas crujientes, BBQ o acevichadas'}</li>
+                  <li>• {isEn ? 'Freshly prepared golden tacacho' : 'Tacacho dorado recién preparado'}</li>
+                  <li>• {isEn ? 'Fresh salad and signature house sauces' : 'Ensalada fresca y salsas de la casa'}</li>
                 </ul>
               </div>
 
@@ -110,7 +123,7 @@ export const PromosSection: React.FC<PromosSectionProps> = ({
                 className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-[#FF6B00] hover:bg-[#E05600] active:scale-[0.98] text-[#0D0D0D] font-bold text-sm transition-all cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
-                <span>Agregar al Pedido</span>
+                <span>{isEn ? 'Add to Order' : 'Agregar al Pedido'}</span>
               </button>
             </div>
           </div>
@@ -136,14 +149,16 @@ export const PromosSection: React.FC<PromosSectionProps> = ({
               <div>
                 <div className="flex items-baseline justify-between gap-2">
                   <h3 className="font-display font-bold uppercase text-2xl text-[#FAF8F5]">
-                    Combo Familiar
+                    {isEn ? 'Family Combo' : 'Combo Familiar'}
                   </h3>
                   <span className="text-xs font-semibold uppercase tracking-wide text-[#F5B700]">
-                    Consultar
+                    {isEn ? 'Ask Price' : 'Consultar'}
                   </span>
                 </div>
                 <p className="mt-1 text-sm text-[#C8C0B4]">
-                  Hot dogs con queso rallado, papitas y salsas + papas fritas y gaseosa helada.
+                  {isEn
+                    ? 'Hot dogs with grated cheese, shoestring fries & sauces + french fries and ice-cold soda.'
+                    : 'Hot dogs con queso rallado, papitas y salsas + papas fritas y gaseosa helada.'}
                 </p>
               </div>
               <button
@@ -152,7 +167,7 @@ export const PromosSection: React.FC<PromosSectionProps> = ({
                 className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#1E1A17] hover:bg-[#FF6B00] active:scale-[0.98] text-[#FAF8F5] hover:text-[#0D0D0D] border border-[#FF6B00]/45 font-bold text-xs sm:text-sm transition-all cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
-                <span>Agregar Combo</span>
+                <span>{isEn ? 'Add Combo' : 'Agregar Combo'}</span>
               </button>
             </div>
           </motion.article>
@@ -175,14 +190,16 @@ export const PromosSection: React.FC<PromosSectionProps> = ({
               <div>
                 <div className="flex items-baseline justify-between gap-2">
                   <h3 className="font-display font-bold uppercase text-2xl text-[#FAF8F5]">
-                    Combo Para Dos
+                    {isEn ? 'Combo for Two' : 'Combo Para Dos'}
                   </h3>
                   <span className="text-xs font-semibold uppercase tracking-wide text-[#F5B700]">
-                    Consultar
+                    {isEn ? 'Ask Price' : 'Consultar'}
                   </span>
                 </div>
                 <p className="mt-1 text-sm text-[#C8C0B4]">
-                  Hamburguesas, Broaster o Club Sándwich con papas fritas y bebidas.
+                  {isEn
+                    ? 'Burgers, Crispy Broaster, or Club Sandwich served with fries and cold drinks.'
+                    : 'Hamburguesas, Broaster o Club Sándwich con papas fritas y bebidas.'}
                 </p>
               </div>
               <button
@@ -191,7 +208,7 @@ export const PromosSection: React.FC<PromosSectionProps> = ({
                 className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#1E1A17] hover:bg-[#F5B700] active:scale-[0.98] text-[#FAF8F5] hover:text-[#0D0D0D] border border-[#FAF8F5]/20 font-bold text-xs sm:text-sm transition-all cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
-                <span>Agregar Combo Para Dos</span>
+                <span>{isEn ? 'Add Combo for Two' : 'Agregar Combo Para Dos'}</span>
               </button>
             </div>
           </motion.article>
@@ -207,13 +224,15 @@ export const PromosSection: React.FC<PromosSectionProps> = ({
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F5B700] text-[#0D0D0D] text-xs font-extrabold uppercase tracking-wide">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>Lo Más Pedido en STOCK.</span>
+              <span>{isEn ? 'Top Ordered at STOCK.' : 'Lo Más Pedido en STOCK.'}</span>
             </div>
             <h3 className="mt-3.5 font-display font-extrabold uppercase text-3xl sm:text-4xl text-[#FAF8F5]">
-              Arma tu pedido al toque
+              {isEn ? 'Build your order in a tap' : 'Arma tu pedido al toque'}
             </h3>
             <p className="mt-2 text-sm sm:text-base text-[#C8C0B4]">
-              Toca cualquiera de nuestras especialidades para sumarla directo a tu comanda y enviarla cuando estés listo.
+              {isEn
+                ? 'Tap any of our house favorites to add it straight to your order and send it whenever you are ready.'
+                : 'Toca cualquiera de nuestras especialidades para sumarla directo a tu comanda y enviarla cuando estés listo.'}
             </p>
           </div>
 
@@ -221,6 +240,7 @@ export const PromosSection: React.FC<PromosSectionProps> = ({
             {FEATURED_NINE_ITEMS.map((entry) => {
               const matchedItem = MENU_ITEMS.find((m) => m.id === entry.menuItemId);
               const qty = getQtyById(entry.menuItemId);
+              const enData = isEn ? FEATURED_NINE_EN[entry.menuItemId] : undefined;
 
               return (
                 <button
@@ -237,7 +257,7 @@ export const PromosSection: React.FC<PromosSectionProps> = ({
                 >
                   <div className="flex items-center justify-between gap-2">
                     <p className="font-display font-bold uppercase text-base text-[#FAF8F5] group-hover:text-[#FF6B00] transition-colors leading-tight">
-                      {entry.name}
+                      {enData?.name ?? entry.name}
                     </p>
                     {qty > 0 ? (
                       <span className="inline-flex items-center gap-0.5 text-[11px] font-bold text-[#F5B700] tabular-nums">
@@ -248,7 +268,7 @@ export const PromosSection: React.FC<PromosSectionProps> = ({
                       <Plus className="w-3.5 h-3.5 text-[#FF6B00] opacity-80 group-hover:opacity-100 shrink-0" />
                     )}
                   </div>
-                  <p className="text-xs text-[#C8C0B4] mt-0.5">{entry.note}</p>
+                  <p className="text-xs text-[#C8C0B4] mt-0.5">{enData?.note ?? entry.note}</p>
                 </button>
               );
             })}
@@ -261,13 +281,13 @@ export const PromosSection: React.FC<PromosSectionProps> = ({
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#F5B700] hover:bg-[#E0A800] active:scale-[0.98] text-[#0D0D0D] font-bold text-xs sm:text-sm transition-all cursor-pointer"
             >
               <ShoppingBag className="w-4 h-4" />
-              <span>Abrir Tu Comanda</span>
+              <span>{isEn ? 'Open Your Order' : 'Abrir Tu Comanda'}</span>
             </button>
             <a
               href="#menu"
               className="text-xs sm:text-sm font-semibold text-[#C8C0B4] hover:text-[#FAF8F5] underline underline-offset-4"
             >
-              Ver detalles en el menú
+              {isEn ? 'View details in menu' : 'Ver detalles en el menú'}
             </a>
           </div>
         </div>

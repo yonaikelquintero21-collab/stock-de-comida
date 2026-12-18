@@ -2,8 +2,11 @@ import React from 'react';
 import { Globe, Phone } from 'lucide-react';
 import { BRAND_INFO } from '../data/menu';
 import { StockLogo } from './StockLogo';
+import { useI18n } from '../lib/i18n';
 
 export const Footer: React.FC = () => {
+  const { lang } = useI18n();
+  const isEn = lang === 'en';
   return (
     <footer className="border-t border-[#FAF8F5]/12 bg-[#0A0A0A] pt-10 pb-24 sm:pb-10 px-4 sm:px-8">
       <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
@@ -14,7 +17,7 @@ export const Footer: React.FC = () => {
               STOCK<span className="text-[#FF6B00]">.</span>
             </p>
             <p className="text-xs text-[#C8C0B4]">
-              Páginas Web &amp; Flyers · {BRAND_INFO.websiteLabel}
+              {isEn ? 'Websites & Flyers' : 'Páginas Web & Flyers'} · {BRAND_INFO.websiteLabel}
             </p>
           </div>
         </div>

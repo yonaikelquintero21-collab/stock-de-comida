@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ShoppingBag } from 'lucide-react';
+import { ShoppingBag, Globe } from 'lucide-react';
 import { BRAND_INFO } from '../data/menu';
 import { StockLogo } from './StockLogo';
+import { useI18n } from '../lib/i18n';
 
 interface HeaderProps {
   cartCount: number;
@@ -9,14 +10,15 @@ interface HeaderProps {
 }
 
 const NAV_LINKS = [
-  { id: 'promos', label: 'Promos', href: '#promos' },
-  { id: 'especialidades', label: 'Especialidades', href: '#especialidades' },
-  { id: 'menu', label: 'Menú', href: '#menu' },
-  { id: 'galeria', label: 'Galería', href: '#galeria' },
-  { id: 'ubicacion', label: 'Ubicación', href: '#ubicacion' },
+  { id: 'promos', es: 'Promos', en: 'Promos', href: '#promos' },
+  { id: 'especialidades', es: 'Especialidades', en: 'Specials', href: '#especialidades' },
+  { id: 'menu', es: 'Menú', en: 'Menu', href: '#menu' },
+  { id: 'galeria', es: 'Galería', en: 'Gallery', href: '#galeria' },
+  { id: 'ubicacion', es: 'Ubicación', en: 'Location', href: '#ubicacion' },
 ];
 
 export const Header: React.FC<HeaderProps> = ({ cartCount, onOpenCart }) => {
+  const { lang, setLang } = useI18n();
   const [scrolled, setScrolled] = useState(false);
   const [showMobileBar, setShowMobileBar] = useState(false);
   const [activeId, setActiveId] = useState<string>('promos');
@@ -95,7 +97,7 @@ export const Header: React.FC<HeaderProps> = ({ cartCount, onOpenCart }) => {
           </div>
         </a>
 
-        <nav aria-label="Navegación principal" className="hidden lg:flex items-center gap-7">
+        <nav aria-label={lang === 'en' ? 'Main navigation' : 'Navegación principal'} className="hidden lg:flex items-center gap-7">
           {NAV_LINKS.map((link) => {
             const isActive = activeId === link.id;
             return (
@@ -109,21 +111,49 @@ export const Header: React.FC<HeaderProps> = ({ cartCount, onOpenCart }) => {
                     : 'text-[#C8C0B4] hover:text-[#FAF8F5] after:w-0 hover:after:w-full'
                 }`}
               >
-                {link.label}
+                {link[lang]}
               </a>
             );
           })}
         </nav>
 
         <div className="flex items-center gap-2 shrink-0">
+          {/* ES / EN Language Toggle (visible on both mobile & desktop) */}
+          <div
+            role="group"
+            aria-label={lang === 'en' ? 'Language selector' : 'Selector de idioma'}
+            className="inline-flex items-center rounded-lg border border-[#FAF8F5]/18 bg-[#151515] p-0.5 shrink-0"
+          >
+            <Globe className="w-3.5 h-3.5 text-[#F5B700] ml-1.5 mr-1 hidden min-[380px]:inline shrink-0" />
+            {(['es', 'en'] as const).map((code) => (
+              <button
+                key={code}
+                type="button"
+                onClick={() => setLang(code)}
+                aria-pressed={lang === code}
+                className={`px-2 py-1 rounded-md text-[11px] sm:text-xs font-bold uppercase transition-colors cursor-pointer ${
+                  lang === code
+                    ? 'bg-[#F5B700] text-[#0D0D0D]'
+                    : 'text-[#C8C0B4] hover:text-[#FAF8F5]'
+                }`}
+              >
+                {code}
+              </button>
+            ))}
+          </div>
+
           <button
             type="button"
             onClick={onOpenCart}
-            aria-label={`Abrir pedido (${cartCount} artículos)`}
-            className="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-2 rounded-lg bg-[#FF6B00] hover:bg-[#E05600] text-[#0D0D0D] font-bold text-xs sm:text-sm transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            aria-label={
+              lang === 'en'
+                ? `Open order (${cartCount} items)`
+                : `Abrir pedido (${cartCount} artículos)`
+            }
+            className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 rounded-lg bg-[#FF6B00] hover:bg-[#E05600] text-[#0D0D0D] font-bold text-xs sm:text-sm transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             <ShoppingBag className="w-4 h-4 shrink-0" />
-            <span>Pedido</span>
+            <span>{lang === 'en' ? 'Order' : 'Pedido'}</span>
             <span className="tabular-nums inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded bg-[#0D0D0D] text-[#FAF8F5] text-xs font-bold">
               {cartCount}
             </span>
@@ -134,7 +164,7 @@ export const Header: React.FC<HeaderProps> = ({ cartCount, onOpenCart }) => {
       {/* Anchored Mobile Section Strip: only appears when scrolling down */}
       {showMobileBar && (
         <nav
-          aria-label="Secciones"
+          aria-label={lang === 'en' ? 'Sections' : 'Secciones'}
           className="lg:hidden border-t border-[#FAF8F5]/10 bg-[#0D0D0D]/95 px-3 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar"
         >
           {NAV_LINKS.map((link) => {
@@ -154,7 +184,7 @@ export const Header: React.FC<HeaderProps> = ({ cartCount, onOpenCart }) => {
                     : 'bg-[#151515] text-[#C8C0B4] border border-[#FAF8F5]/12 hover:text-[#FAF8F5]'
                 }`}
               >
-                {link.label}
+                {link[lang]}
               </a>
             );
           })}

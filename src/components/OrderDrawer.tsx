@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { X, Plus, Minus, Trash2, MessageCircle, Copy, Check, ShoppingBag } from 'lucide-react';
 import { BRAND_INFO } from '../data/menu';
 import type { CartEntry } from './MenuSection';
+import { MENU_ITEM_EN, useI18n } from '../lib/i18n';
 
 interface OrderDrawerProps {
   open: boolean;
@@ -14,12 +15,20 @@ interface OrderDrawerProps {
   onClear: () => void;
 }
 
-const QUICK_NOTES = [
+const QUICK_NOTES_ES = [
   'Todas las cremas',
   'Ají aparte',
   'Extra queso',
   'Sin cebolla',
   'Para Cajita Sorpresa',
+];
+
+const QUICK_NOTES_EN = [
+  'All sauces',
+  'Chili on the side',
+  'Extra cheese',
+  'No onion',
+  'Surprise Gift Box',
 ];
 
 export const OrderDrawer: React.FC<OrderDrawerProps> = ({
@@ -32,6 +41,8 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
   onRemove,
   onClear,
 }) => {
+  const { lang } = useI18n();
+  const isEn = lang === 'en';
   const [fulfillment, setFulfillment] = useState<'Delivery a Domicilio' | 'Retiro en Local'>(
     'Delivery a Domicilio'
   );
@@ -39,6 +50,20 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
   const [copied, setCopied] = useState(false);
 
   if (!open) return null;
+
+  const quickNotes = isEn ? QUICK_NOTES_EN : QUICK_NOTES_ES;
+
+  const paymentLabel = (pay: 'Pago Móvil' | 'Efectivo' | 'Transferencia') => {
+    if (!isEn) return pay;
+    if (pay === 'Pago Móvil') return 'Card / Pay';
+    if (pay === 'Efectivo') return 'Cash';
+    return 'Bank Transfer';
+  };
+
+  const fulfillmentLabel = (opt: 'Delivery a Domicilio' | 'Retiro en Local') => {
+    if (!isEn) return opt;
+    return opt === 'Delivery a Domicilio' ? 'Delivery' : 'Store Pickup';
+  };
 
   const knownSubtotal = cart.reduce((acc, entry) => {
     if (entry.item.numericPrice !== null) {
@@ -63,6 +88,30 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
   };
 
   const buildOrderMessage = () => {
+    if (isEn) {
+      const lines = [
+        `Hi *STOCK.*! I'd like to place the following order:`,
+        '',
+        ...cart.map((entry) => {
+          const enItem = MENU_ITEM_EN[entry.item.id];
+          const itemName = enItem?.name ?? entry.item.name;
+          const variantLabel = entry.variant ? enItem?.variants?.[entry.variant] ?? entry.variant : '';
+          const variantStr = variantLabel ? ` (${variantLabel})` : '';
+          return `• ${entry.quantity}x ${itemName}${variantStr}`;
+        }),
+        '',
+        `Fulfillment: ${fulfillmentLabel(fulfillment)}`,
+        `Payment method: ${paymentLabel(paymentMethod)}`,
+      ];
+
+      if (customerNote.trim()) {
+        lines.push(`Address / Notes: ${customerNote.trim()}`);
+      }
+
+      lines.push('Please confirm the total amount and delivery time. Thank you!');
+      return lines.join('\n');
+    }
+
     const lines = [
       `¡Hola *STOCK.*! Quiero hacer el siguiente pedido:`,
       '',
@@ -112,7 +161,7 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
       className="fixed inset-0 z-50 flex justify-end bg-black/75"
       role="dialog"
       aria-modal="true"
-      aria-label="Tu Pedido en STOCK."
+      aria-label={isEn ? 'Your Order at STOCK.' : 'Tu Pedido en STOCK.'}
     >
       <div className="fixed inset-0" onClick={onClose} aria-hidden="true" />
 
@@ -122,13 +171,13 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
           <div className="flex items-center gap-2.5">
             <ShoppingBag className="w-5 h-5 text-[#FF6B00]" />
             <h2 className="font-display font-extrabold uppercase text-2xl text-[#FAF8F5]">
-              Tu Pedido · STOCK.
+              {isEn ? 'Your Order · STOCK.' : 'Tu Pedido · STOCK.'}
             </h2>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Cerrar comanda"
+            aria-label={isEn ? 'Close order' : 'Cerrar comanda'}
             className="p-2 rounded-lg hover:bg-[#1E1A17] text-[#C8C0B4] hover:text-[#FAF8F5] cursor-pointer"
           >
             <X className="w-5 h-5" />
@@ -140,38 +189,51 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
           {cart.length === 0 ? (
             <div className="py-16 text-center space-y-3">
               <p className="font-display uppercase text-2xl text-[#FAF8F5]">
-                Tu comanda está vacía
+                {isEn ? 'Your order is empty' : 'Tu comanda está vacía'}
               </p>
               <p className="text-sm text-[#C8C0B4]">
-                Agrega hamburguesas, broaster, salchipapas o alitas para enviar tu pedido directo por WhatsApp.
+                {isEn
+                  ? 'Add burgers, broaster, loaded fries or wings to send your order directly via WhatsApp.'
+                  : 'Agrega hamburguesas, broaster, salchipapas o alitas para enviar tu pedido directo por WhatsApp.'}
               </p>
               <button
                 type="button"
                 onClick={onClose}
                 className="mt-2 inline-flex px-4 py-2.5 rounded-lg bg-[#FF6B00] text-[#0D0D0D] font-bold text-sm cursor-pointer"
               >
-                Explorar el Menú
+                {isEn ? 'Explore Menu' : 'Explorar el Menú'}
               </button>
             </div>
           ) : (
             <>
               <div className="divide-y divide-[#FAF8F5]/10">
-                {cart.map((entry) => (
+                {cart.map((entry) => {
+                  const enItem = isEn ? MENU_ITEM_EN[entry.item.id] : undefined;
+                  const itemName = enItem?.name ?? entry.item.name;
+                  const variantLabel = entry.variant
+                    ? enItem?.variants?.[entry.variant] ?? entry.variant
+                    : undefined;
+                  const priceText =
+                    isEn && entry.item.priceLabel === 'Consultar'
+                      ? 'Ask Price'
+                      : entry.item.priceLabel;
+
+                  return (
                   <div
                     key={`${entry.item.id}-${entry.variant ?? 'default'}`}
                     className="py-3.5 flex items-start justify-between gap-3"
                   >
                     <div className="min-w-0 flex-1">
                       <p className="font-display font-bold uppercase text-lg text-[#FAF8F5] leading-tight">
-                        {entry.item.name}
+                        {itemName}
                       </p>
-                      {entry.variant && (
+                      {variantLabel && (
                         <p className="text-xs text-[#F5B700] font-medium mt-0.5">
-                          Opción: {entry.variant}
+                          {isEn ? 'Option' : 'Opción'}: {variantLabel}
                         </p>
                       )}
                       <p className="text-xs text-[#C8C0B4] mt-0.5 tabular-nums">
-                        {entry.item.priceLabel}
+                        {priceText}
                       </p>
                     </div>
 
@@ -180,7 +242,7 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                         <button
                           type="button"
                           onClick={() => onUpdateQty(entry.item.id, entry.variant, -1)}
-                          aria-label={`Restar ${entry.item.name}`}
+                          aria-label={`${isEn ? 'Decrease' : 'Restar'} ${itemName}`}
                           className="p-1.5 text-[#FAF8F5] hover:text-[#FF6B00] cursor-pointer"
                         >
                           <Minus className="w-3.5 h-3.5" />
@@ -191,7 +253,7 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                         <button
                           type="button"
                           onClick={() => onUpdateQty(entry.item.id, entry.variant, 1)}
-                          aria-label={`Sumar ${entry.item.name}`}
+                          aria-label={`${isEn ? 'Increase' : 'Sumar'} ${itemName}`}
                           className="p-1.5 text-[#FAF8F5] hover:text-[#FF6B00] cursor-pointer"
                         >
                           <Plus className="w-3.5 h-3.5" />
@@ -201,14 +263,15 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                       <button
                         type="button"
                         onClick={() => onRemove(entry.item.id, entry.variant)}
-                        aria-label={`Eliminar ${entry.item.name}`}
+                        aria-label={`${isEn ? 'Remove' : 'Eliminar'} ${itemName}`}
                         className="p-1.5 text-[#9A9186] hover:text-[#FF6B00] cursor-pointer"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
                     </div>
                   </div>
-                ))}
+                  );
+                })}
               </div>
 
               {/* Delivery & Payment Options */}
@@ -218,7 +281,7 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                     id="fulfillment-label"
                     className="block text-xs font-semibold uppercase tracking-wider text-[#C8C0B4] mb-2"
                   >
-                    Modalidad de entrega
+                    {isEn ? 'Fulfillment method' : 'Modalidad de entrega'}
                   </p>
                   <div role="group" aria-labelledby="fulfillment-label" className="grid grid-cols-2 gap-2">
                     {(['Delivery a Domicilio', 'Retiro en Local'] as const).map((opt) => (
@@ -232,7 +295,7 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                             : 'bg-[#151515] border-[#FAF8F5]/12 text-[#C8C0B4]'
                         }`}
                       >
-                        {opt}
+                        {fulfillmentLabel(opt)}
                       </button>
                     ))}
                   </div>
@@ -243,7 +306,7 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                     id="payment-label"
                     className="block text-xs font-semibold uppercase tracking-wider text-[#C8C0B4] mb-2"
                   >
-                    Forma de pago preferida
+                    {isEn ? 'Preferred payment method' : 'Forma de pago preferida'}
                   </p>
                   <div role="group" aria-labelledby="payment-label" className="grid grid-cols-3 gap-2">
                     {(['Pago Móvil', 'Efectivo', 'Transferencia'] as const).map((pay) => (
@@ -257,7 +320,7 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                             : 'bg-[#151515] border-[#FAF8F5]/12 text-[#C8C0B4]'
                         }`}
                       >
-                        {pay}
+                        {paymentLabel(pay)}
                       </button>
                     ))}
                   </div>
@@ -265,10 +328,10 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
 
                 <div>
                   <p className="block text-xs font-semibold uppercase tracking-wider text-[#C8C0B4] mb-2">
-                    Personaliza al toque
+                    {isEn ? 'Quick notes' : 'Personaliza al toque'}
                   </p>
                   <div className="flex flex-wrap gap-1.5 mb-3">
-                    {QUICK_NOTES.map((chip) => {
+                    {quickNotes.map((chip) => {
                       const active = customerNote.includes(chip);
                       return (
                         <button
@@ -291,7 +354,7 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                     htmlFor="order-note"
                     className="block text-xs font-semibold uppercase tracking-wider text-[#C8C0B4] mb-1.5"
                   >
-                    Dirección o notas adicionales
+                    {isEn ? 'Delivery address or extra notes' : 'Dirección o notas adicionales'}
                   </label>
                   <textarea
                     id="order-note"
@@ -299,7 +362,11 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                     rows={2}
                     value={customerNote}
                     onChange={(e) => setCustomerNote(e.target.value)}
-                    placeholder="Ej: Dirección de entrega / Todas las cremas..."
+                    placeholder={
+                      isEn
+                        ? 'E.g., Delivery address / All sauces...'
+                        : 'Ej: Dirección de entrega / Todas las cremas...'
+                    }
                     className="w-full rounded-lg bg-[#151515] border border-[#FAF8F5]/14 px-3 py-2 text-sm text-[#FAF8F5] placeholder:text-[#9A9186] focus:border-[#FF6B00] focus:outline-none"
                   />
                 </div>
@@ -313,17 +380,29 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
           <div className="px-5 py-4 border-t border-[#FAF8F5]/14 bg-[#151515] space-y-3">
             <div className="flex items-baseline justify-between gap-2">
               <span className="text-xs text-[#C8C0B4]">
-                {hasUnpricedItems ? 'Monto final:' : 'Total estimado:'}
+                {isEn
+                  ? hasUnpricedItems
+                    ? 'Final amount:'
+                    : 'Estimated total:'
+                  : hasUnpricedItems
+                    ? 'Monto final:'
+                    : 'Total estimado:'}
               </span>
               <span className="font-display font-extrabold text-2xl text-[#F5B700] tabular-nums">
-                {knownSubtotal > 0 ? `$${knownSubtotal}` : 'Confirmar en WhatsApp'}
+                {knownSubtotal > 0
+                  ? `$${knownSubtotal}`
+                  : isEn
+                    ? 'Confirm on WhatsApp'
+                    : 'Confirmar en WhatsApp'}
               </span>
             </div>
 
             {copied && (
               <p className="text-xs font-semibold text-[#F5B700] flex items-center gap-1.5">
                 <Check className="w-4 h-4" />
-                <span>¡Pedido listo! Abriendo WhatsApp...</span>
+                <span>
+                  {isEn ? 'Order ready! Opening WhatsApp...' : '¡Pedido listo! Abriendo WhatsApp...'}
+                </span>
               </p>
             )}
 
@@ -333,7 +412,7 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
               className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-gradient-to-r from-[#FF6B00] to-[#F5B700] hover:brightness-110 text-[#0D0D0D] font-extrabold text-sm transition-all cursor-pointer shadow-[0_8px_24px_rgba(255,107,0,0.28)]"
             >
               <MessageCircle className="w-4 h-4" />
-              <span>Enviar Pedido por WhatsApp</span>
+              <span>{isEn ? 'Send Order via WhatsApp' : 'Enviar Pedido por WhatsApp'}</span>
             </button>
 
             <div className="flex items-center justify-between gap-2">
@@ -343,7 +422,7 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#C8C0B4] hover:text-[#FAF8F5] cursor-pointer"
               >
                 <Copy className="w-3.5 h-3.5" />
-                <span>Copiar texto</span>
+                <span>{isEn ? 'Copy text' : 'Copiar texto'}</span>
               </button>
 
               <button
@@ -351,7 +430,7 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                 onClick={onClear}
                 className="text-xs font-semibold text-[#9A9186] hover:text-[#FF6B00] cursor-pointer"
               >
-                Vaciar comanda
+                {isEn ? 'Clear order' : 'Vaciar comanda'}
               </button>
             </div>
           </div>

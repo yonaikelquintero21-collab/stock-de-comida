@@ -5,11 +5,14 @@ import { BRAND_INFO } from '../data/menu';
 import { useDeviceTier } from '../lib/useDeviceTier';
 import { StockLogo } from './StockLogo';
 import { CircuitVideoBackground } from './CircuitVideoBackground';
+import { useI18n } from '../lib/i18n';
 
 const EASE_OUT: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 export const LocationSection: React.FC = () => {
   const { tier, reducedMotion } = useDeviceTier();
+  const { lang } = useI18n();
+  const isEn = lang === 'en';
   const isLow = tier === 'low' || reducedMotion;
   const sectionRef = useRef<HTMLElement | null>(null);
 
@@ -48,10 +51,20 @@ export const LocationSection: React.FC = () => {
           >
             <div>
               <h2 className="font-display font-extrabold uppercase text-4xl sm:text-5xl text-[#FAF8F5] tracking-tight">
-                Tu Negocio en <span className="text-[#FF6B00]">STOCK.</span>
+                {isEn ? (
+                  <>
+                    Your Business on <span className="text-[#FF6B00]">STOCK.</span>
+                  </>
+                ) : (
+                  <>
+                    Tu Negocio en <span className="text-[#FF6B00]">STOCK.</span>
+                  </>
+                )}
               </h2>
               <p className="mt-2 text-[#C8C0B4] text-sm sm:text-base max-w-xl">
-                ¿Quieres una página web así para tu restaurante o negocio? Visita nuestro sitio oficial o contáctanos por teléfono.
+                {isEn
+                  ? 'Want a website like this for your restaurant or food brand? Visit our official site or call us directly.'
+                  : '¿Quieres una página web así para tu restaurante o negocio? Visita nuestro sitio oficial o contáctanos por teléfono.'}
               </p>
             </div>
 
@@ -60,9 +73,13 @@ export const LocationSection: React.FC = () => {
                 <MapPin className="w-5 h-5 text-[#FF6B00] shrink-0 mt-0.5" />
                 <div>
                   <h3 className="font-display font-bold uppercase text-xl text-[#FAF8F5]">
-                    Personalización Total
+                    {isEn ? 'Full Customization' : 'Personalización Total'}
                   </h3>
-                  <p className="text-sm text-[#C8C0B4] mt-0.5">{BRAND_INFO.locationDetail}</p>
+                  <p className="text-sm text-[#C8C0B4] mt-0.5">
+                    {isEn
+                      ? 'We tailor this website with your brand name, logo, exact address, menu, and local currency pricing.'
+                      : BRAND_INFO.locationDetail}
+                  </p>
                 </div>
               </div>
 
@@ -70,9 +87,15 @@ export const LocationSection: React.FC = () => {
                 <Clock className="w-5 h-5 text-[#FF6B00] shrink-0 mt-0.5" />
                 <div>
                   <h3 className="font-display font-bold uppercase text-xl text-[#FAF8F5]">
-                    Horarios Configurables · {BRAND_INFO.hoursPrimary}
+                    {isEn
+                      ? `Configurable Hours · ${BRAND_INFO.hoursPrimary}`
+                      : `Horarios Configurables · ${BRAND_INFO.hoursPrimary}`}
                   </h3>
-                  <p className="text-sm text-[#C8C0B4] mt-0.5">{BRAND_INFO.hoursNote}</p>
+                  <p className="text-sm text-[#C8C0B4] mt-0.5">
+                    {isEn
+                      ? 'Sample schedule configurable to your venue: daily service, scheduled deliveries, or pre-orders.'
+                      : BRAND_INFO.hoursNote}
+                  </p>
                 </div>
               </div>
 
@@ -80,9 +103,13 @@ export const LocationSection: React.FC = () => {
                 <Truck className="w-5 h-5 text-[#FF6B00] shrink-0 mt-0.5" />
                 <div>
                   <h3 className="font-display font-bold uppercase text-xl text-[#FAF8F5]">
-                    Delivery y Pedidos Online
+                    {isEn ? 'Delivery & Online Ordering' : 'Delivery y Pedidos Online'}
                   </h3>
-                  <p className="text-sm text-[#C8C0B4] mt-0.5">{BRAND_INFO.deliveryInfo}</p>
+                  <p className="text-sm text-[#C8C0B4] mt-0.5">
+                    {isEn
+                      ? 'Direct WhatsApp ordering with delivery zones, opening hours, and payment methods tailored to your city.'
+                      : BRAND_INFO.deliveryInfo}
+                  </p>
                 </div>
               </div>
 
@@ -91,7 +118,7 @@ export const LocationSection: React.FC = () => {
                   <Phone className="w-5 h-5 text-[#F5B700] shrink-0 mt-0.5" />
                   <div>
                     <h3 className="font-display font-bold uppercase text-lg text-[#FAF8F5]">
-                      Teléfono
+                      {isEn ? 'Phone' : 'Teléfono'}
                     </h3>
                     <a
                       href={`tel:+${BRAND_INFO.phoneRaw}`}
@@ -106,7 +133,7 @@ export const LocationSection: React.FC = () => {
                   <Globe className="w-5 h-5 text-[#F5B700] shrink-0 mt-0.5" />
                   <div className="min-w-0">
                     <h3 className="font-display font-bold uppercase text-lg text-[#FAF8F5]">
-                      Sitio Web Oficial
+                      {isEn ? 'Official Website' : 'Sitio Web Oficial'}
                     </h3>
                     <a
                       href={BRAND_INFO.websiteUrl}
